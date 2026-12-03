@@ -40,3 +40,10 @@ jobs:
           test -s public/blog/index.html
           test -s public/blog/fast-ai/index.html
           test -s public/updates/index.html
+
+      - name: Test the fast.ai archetype
+        run: |
+          hugo new --kind fast-ai blog/fast-ai/ci-smoke-test.md
+          grep -q 'draft = true' content/blog/fast-ai/ci-smoke-test.md
+          hugo --minify --buildDrafts
+          test -s public/blog/fast-ai/ci-smoke-test/index.html
