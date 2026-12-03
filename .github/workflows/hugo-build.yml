@@ -23,11 +23,11 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Hugo Extended
+      - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: ${{ matrix.hugo-version }}
-          extended: true
+          extended: false
 
       - name: Build the site
         run: hugo --minify
