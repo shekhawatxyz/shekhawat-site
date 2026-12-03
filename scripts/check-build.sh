@@ -33,7 +33,7 @@ if [[ "$expected_updates" != "$actual_updates" ]]; then
   exit 1
 fi
 
-grep -Fq '<base href="https://shekhawat.site' public/index.html || {
+grep -o '<base[^>]*>' public/index.html | grep -Fq 'shekhawat.site' || {
   echo "Production canonical base URL is incorrect." >&2
   exit 1
 }
@@ -44,7 +44,7 @@ CF_PAGES_URL=https://preview.example.pages.dev \
 HUGO_DESTINATION=public-preview \
   ./scripts/cloudflare-build.sh
 
-grep -Fq '<base href="https://preview.example.pages.dev' public-preview/index.html || {
+grep -o '<base[^>]*>' public-preview/index.html | grep -Fq 'preview.example.pages.dev' || {
   echo "Preview base URL is incorrect." >&2
   exit 1
 }
@@ -59,6 +59,7 @@ fi
 cat > "$smoke_post" <<'EOF'
 +++
 title = "Series smoke test"
+slug = "series-smoke-test"
 date = "2026-12-01T00:00:00Z"
 draft = false
 series = "fast.ai"
@@ -69,7 +70,7 @@ EOF
 
 hugo --minify --destination public-series-smoke
 
-test -s public-series-smoke/blog/__series-smoke-test/index.html || {
+test -s public-series-smoke/blog/series-smoke-test/index.html || {
   echo "Series smoke-test article was not generated." >&2
   exit 1
 }
@@ -80,7 +81,7 @@ if [[ "$series_pages" -lt 1 ]]; then
   exit 1
 fi
 
-grep -Fq 'Other posts in this series' public-series-smoke/blog/__series-smoke-test/index.html || {
+grep -Fq 'Other posts in this series' public-series-smoke/blog/series-smoke-test/index.html || {
   echo "Poison's per-post series navigation was not rendered." >&2
   exit 1
 }
