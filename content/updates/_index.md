@@ -1,6 +1,4 @@
 +++
-date = '2025-05-27T20:46:02+05:30'
-title = 'Updates'
+title = "Updates"
+description = "Short, dated notes on what I’m working on."
 +++
-
-Aayenge.

@@ -1,44 +1,56 @@
-{{ define "main" -}}
-<h1 class="title">Hi, I’m Parakram.</h1>
+{{ define "wrapclass" }}wrap--home{{ end }}
+{{ define "main" }}
+<header class="masthead">
+  <h1 class="masthead__title">{{ .Site.Params.masthead | safeHTML }}</h1>
+  <div class="masthead__side">
+    {{ with .Site.Params.tagline }}<p class="masthead__tagline">{{ . }}</p>{{ end }}
+  </div>
+</header>
 
-<p>
-    I’m a programmer who works mostly on Python backend systems. I use this site
-    to collect the projects I build, the code I’m working on, and short updates
-    on what I’m learning.
-</p>
+<main id="main" class="section">
+  {{ $projects := where .Site.RegularPages "Section" "projects" }}
+  {{ $featured := where $projects "Params.featured" true }}
+  {{ if $featured }}
+  <section class="section" aria-labelledby="selected-work">
+    <div class="section__head">
+      <h2 class="kicker" id="selected-work">Selected work</h2>
+      <a class="kicker kicker--accent" href="{{ "/projects/" | relURL }}">All projects →</a>
+    </div>
+    <div class="rows">
+      {{ range first 3 (sort $featured "Date" "desc") }}
+      <a class="row" href="{{ .RelPermalink }}">
+        <span class="row__text">
+          <span class="row__title">{{ .Title }}</span>
+          {{ with .Description }}<span class="row__excerpt">{{ . }}</span>{{ end }}
+        </span>
+        <span class="row__meta" aria-hidden="true">↗</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
 
-<p>
-    Start with my projects, or read more about me.
-</p>
-
-<p>
-    <a href="/projects/">Projects</a> |
-    <a href="/about/">About</a>
-</p>
-
-<h2>Projects</h2>
-<div class="posts">
-    {{ range first 4 (where .Site.RegularPages "Section" "projects").ByDate.Reverse }}
-        <div class="project">
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            <div class="project-summary">
-                {{ .Summary }}
-            </div>
-        </div>
+  {{ $writing := sort (where .Site.RegularPages "Section" "blog") "Date" "desc" }}
+  <section class="section" aria-labelledby="writing">
+    <div class="section__head">
+      <h2 class="kicker" id="writing">Writing</h2>
+      <a class="kicker kicker--accent" href="{{ "/blog/" | relURL }}">All writing →</a>
+    </div>
+    {{ if $writing }}
+    <div class="rows">
+      {{ range first 3 $writing }}
+      <a class="row" href="{{ .RelPermalink }}">
+        <span class="row__text">
+          <span class="row__title">{{ .Title }}</span>
+          {{ with partial "excerpt.html" . }}<span class="row__excerpt">{{ . }}</span>{{ end }}
+        </span>
+        <span class="row__meta">{{ .Date.Format "Jan 2, 2006" }}</span>
+      </a>
+      {{ end }}
+    </div>
+    {{ else }}
+    <p class="page-header__lead">Technical notes and experiments, starting with a series on working through fast.ai.</p>
     {{ end }}
-</div>
-
-<h2>Recent Updates</h2>
-<ul class="entries">
-    {{ range first 5 (where .Site.RegularPages "Section" "updates").ByDate.Reverse }}
-        <li>
-            <span class="title">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            </span>
-            <span class="published">
-                <time class="pull-right post-list">{{ .Date | time.Format ":date_long" }}</time>
-            </span>
-        </li>
-    {{ end }}
-</ul>
+  </section>
+</main>
 {{ end }}

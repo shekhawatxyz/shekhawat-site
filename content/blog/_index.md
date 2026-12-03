@@ -1,4 +1,6 @@
 +++
-date = '2026-08-10T00:00:00+05:30'
-title = 'Blog'
+title = "Writing"
+description = "Technical notes, experiments, and progress reports."
 +++
+
+Notes on software, machine learning, and experiments. The fast.ai series will live here, with each entry documenting something implemented, tested, or understood well enough to explain.

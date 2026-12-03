@@ -1,22 +1,75 @@
-baseURL = 'https://shekhawat.site/'
-locale = 'en-us'
-title= "Parakram Singh Shekhawat"
-disableKinds = ["taxonomy", "term"]
+baseURL = "https://shekhawat.site/"
+locale = "en-us"
+title = "Parakram Singh Shekhawat"
+theme = "nuno"
+enableRobotsTXT = true
 
-theme = 'poison'
+[pagination]
+pagerSize = 12
+
+[taxonomies]
+series = "series"
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+ordered = false
+
+[markup.highlight]
+noClasses = false
 
 [params]
-	brand = "Parakram Singh Shekhawat"
-	brand_image = "/images/digital_cat_art.jpeg"
-	dark_mode = true
-	pluralizelisttitles = false
-	menu = [
-		{ Name = "About", URL = "/about/", HasChildren = false },
-		{ Name = "Projects", URL = "/projects/", HasChildren = true, Limit = 10 },
-		{ Name = "Blog", URL = "/blog/", HasChildren = true, Limit = 10 },
-		{ Name = "Updates", URL = "/updates/", HasChildren = false },
-	]
-	github_url = "https://github.com/shekhawatxyz"
-	linkedin_url = "https://www.linkedin.com/in/parakram-singh-shekhawat-405a971b7"
-	twitter_url = "https://twitter.com/parakramtweets"
-	rss_icon = true
+brand = "Parakram"
+description = "Projects, experiments, and notes on software and machine learning."
+tagline = "Building software. Studying machine learning."
+masthead = 'Parakram<span class="accent">.</span>'
+accent = "#d97b4f"
+ground = "brown"
+defaultTheme = "dark"
+mainSections = ["blog"]
+DateFormat = "2 January 2006"
+seriesPanel = true
+readingProgress = true
+prefetch = false
+
+[params.author]
+name = "Parakram Singh Shekhawat"
+
+[[params.socialIcons]]
+name = "github"
+url = "https://github.com/shekhawatxyz"
+
+[[params.socialIcons]]
+name = "linkedin"
+url = "https://www.linkedin.com/in/parakram-singh-shekhawat-405a971b7"
+
+[[params.socialIcons]]
+name = "twitter"
+url = "https://twitter.com/parakramtweets"
+
+[[menu.main]]
+identifier = "projects"
+name = "Projects"
+url = "/projects/"
+weight = 10
+
+[[menu.main]]
+identifier = "writing"
+name = "Writing"
+url = "/blog/"
+weight = 20
+
+[[menu.main]]
+identifier = "updates"
+name = "Updates"
+url = "/updates/"
+weight = 30
+
+[[menu.main]]
+identifier = "about"
+name = "About"
+url = "/about/"
+weight = 40
