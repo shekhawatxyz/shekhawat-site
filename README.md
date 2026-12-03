@@ -60,7 +60,7 @@ Ask it to inspect the current branch, run `./scripts/check-build.sh`, review the
 This remains a static Hugo site on the free Cloudflare Pages plan.
 
 - Production branch: `main`
-- Build command: `hugo --minify`
+- Build command: `bash scripts/cloudflare-build.sh`
 - Build output directory: `public`
 - Root directory: repository root
 
