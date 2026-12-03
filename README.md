@@ -2,7 +2,7 @@
 
 Personal site built with [Hugo](https://gohugo.io) and the [Nuno](https://github.com/that-daniel/nuno) theme.
 
-The theme is pinned to **v0.3.0**. Use Hugo Extended **0.158.0 or newer**.
+The theme is pinned to **v0.3.0**. Use Hugo **0.158.0 or newer**.
 
 ## Structure
 
@@ -34,10 +34,20 @@ To preview draft posts:
 hugo server --buildDrafts
 ```
 
-## Building
+## Cloudflare Pages
+
+The site is deployed on Cloudflare Pages. Configure the project with:
+
+- **Build command:** `./scripts/cloudflare-build.sh`
+- **Build output directory:** `public`
+- **Environment variable:** `HUGO_VERSION=0.158.0` for both Production and Preview
+
+The build script keeps `https://shekhawat.site/` as the production base URL and uses Cloudflare's `CF_PAGES_URL` for preview deployments.
+
+## Building locally
 
 ```sh
 hugo --minify
 ```
 
-A GitHub Actions workflow builds the site with Hugo Extended 0.158.0 on pushes and pull requests.
+GitHub Actions builds both the production and preview configurations with Hugo Extended 0.158.0 on pushes and pull requests.

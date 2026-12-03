@@ -25,5 +25,13 @@ jobs:
           hugo-version: "0.158.0"
           extended: true
 
-      - name: Build site
-        run: hugo --minify
+      - name: Build production configuration
+        env:
+          CF_PAGES_BRANCH: main
+        run: ./scripts/cloudflare-build.sh
+
+      - name: Build preview configuration
+        env:
+          CF_PAGES_BRANCH: preview
+          CF_PAGES_URL: https://preview.example.pages.dev
+        run: ./scripts/cloudflare-build.sh
