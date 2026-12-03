@@ -1,6 +1,7 @@
 +++
 date = '2026-07-07T00:00:00+05:30'
 title = 'About'
+layout = 'about'
 +++
 
 I’m Parakram Singh Shekhawat, a programmer interested in machine learning and software systems.
