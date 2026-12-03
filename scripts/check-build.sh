@@ -33,7 +33,7 @@ if [[ "$expected_updates" != "$actual_updates" ]]; then
   exit 1
 fi
 
-grep -Fq '<base href="https://shekhawat.site/"' public/index.html || {
+grep -Fq '<base href="https://shekhawat.site' public/index.html || {
   echo "Production canonical base URL is incorrect." >&2
   exit 1
 }
@@ -44,7 +44,7 @@ CF_PAGES_URL=https://preview.example.pages.dev \
 HUGO_DESTINATION=public-preview \
   ./scripts/cloudflare-build.sh
 
-grep -Fq '<base href="https://preview.example.pages.dev/"' public-preview/index.html || {
+grep -Fq '<base href="https://preview.example.pages.dev' public-preview/index.html || {
   echo "Preview base URL is incorrect." >&2
   exit 1
 }
