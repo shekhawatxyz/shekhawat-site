@@ -26,6 +26,35 @@ for path in index.html about/index.html projects/index.html blog/index.html upda
   }
 done
 
+# Ensure the About section actually renders its Markdown content, not just
+# an empty section archive.
+grep -Fq 'programmer interested in machine learning and software systems' public/about/index.html || {
+  echo "About page content is missing from the generated page." >&2
+  exit 1
+}
+
+# Keep the dated log's filename and content date aligned.
+python3 - <<'PY'
+from pathlib import Path
+import re
+import sys
+
+errors = []
+files = sorted(Path("content/updates").glob("20*.md"))
+for path in files:
+    text = path.read_text(encoding="utf-8")
+    match = re.search(r"""(?m)^date\s*=\s*['"]([^'"]+)['"]""", text)
+    if not match:
+        errors.append(f"{path}: missing date")
+    elif match.group(1)[:10] != path.stem:
+        errors.append(f"{path}: filename day {path.stem} != front matter date {match.group(1)}")
+
+if errors:
+    print("\n".join(errors))
+    sys.exit(1)
+print(f"Checked {len(files)} dated updates: filenames and front matter dates match.")
+PY
+
 expected_updates="$(find content/updates -maxdepth 1 -type f -name '20*.md' | wc -l | tr -d ' ')"
 actual_updates="$(find public/updates -mindepth 2 -type f -name index.html | wc -l | tr -d ' ')"
 if [[ "$expected_updates" != "$actual_updates" ]]; then
@@ -86,4 +115,4 @@ grep -Fq 'Other posts in this series' public-series-smoke/blog/series-smoke-test
   exit 1
 }
 
-echo "Hugo production, Cloudflare preview, routes, cat asset, update archive, and fast.ai series checks passed."
+echo "Hugo production, preview URL, About content, update dates, archive count, cat asset, and fast.ai series checks passed."
