@@ -1,0 +1,29 @@
+name: Hugo site checks
+
+on:
+  push:
+    branches: ["main", "redesign/**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site and pinned Poison submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install the Cloudflare Pages Hugo version
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.147.7"
+          extended: true
+
+      - name: Build and smoke-test production and preview configurations
+        run: ./scripts/check-build.sh
