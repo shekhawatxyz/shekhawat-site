@@ -41,6 +41,31 @@ jobs:
           test -s public/blog/fast-ai/index.html
           test -s public/updates/index.html
 
+      - name: Check daily update dates
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          errors = []
+          files = sorted(Path("content/updates").glob("*.md"))
+          for path in files:
+              if path.stem == "_index":
+                  continue
+              text = path.read_text(encoding="utf-8")
+              match = re.search(r"(?m)^date\\s*=\\s*['\\\"]([^'\\\"]+)", text)
+              if not match:
+                  errors.append(f"{path}: missing date")
+              elif match.group(1)[:10] != path.stem:
+                  errors.append(f"{path}: filename day {path.stem} != date {match.group(1)}")
+
+          if errors:
+              print("\\n".join(errors))
+              sys.exit(1)
+          print(f"Checked {len(files) - 1} daily update files: filename and date match.")
+          PY
+
       - name: Test the fast.ai archetype
         run: |
           hugo new --kind fast-ai blog/fast-ai/ci-smoke-test.md
