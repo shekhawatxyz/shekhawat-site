@@ -1,5 +1,6 @@
 baseURL = 'https://shekhawat.site/'
-locale = 'en-us'
+languageCode = 'en-us'
+defaultContentLanguage = 'en-us'
 title = "Parakram Singh Shekhawat"
 theme = 'poison'
 
