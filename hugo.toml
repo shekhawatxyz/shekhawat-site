@@ -1,22 +1,25 @@
 baseURL = 'https://shekhawat.site/'
-locale = 'en-us'
-title= "Parakram Singh Shekhawat"
-disableKinds = ["taxonomy", "term"]
-
+languageCode = 'en-us'
+defaultContentLanguage = 'en-us'
+title = "Parakram Singh Shekhawat"
 theme = 'poison'
 
+[taxonomies]
+series = "series"
+
 [params]
-	brand = "Parakram Singh Shekhawat"
-	brand_image = "/images/digital_cat_art.jpeg"
-	dark_mode = true
-	pluralizelisttitles = false
-	menu = [
-		{ Name = "About", URL = "/about/", HasChildren = false },
-		{ Name = "Projects", URL = "/projects/", HasChildren = true, Limit = 10 },
-		{ Name = "Blog", URL = "/blog/", HasChildren = true, Limit = 10 },
-		{ Name = "Updates", URL = "/updates/", HasChildren = false },
-	]
-	github_url = "https://github.com/shekhawatxyz"
-	linkedin_url = "https://www.linkedin.com/in/parakram-singh-shekhawat-405a971b7"
-	twitter_url = "https://twitter.com/parakramtweets"
-	rss_icon = true
+brand = "Parakram Singh Shekhawat"
+brand_image = "/images/digital_cat_art.jpeg"
+description = "Projects, experiments, and notes on what I'm learning."
+dark_mode = true
+pluralizelisttitles = false
+menu = [
+  { Name = "About", URL = "/about/", HasChildren = false },
+  { Name = "Projects", URL = "/projects/", HasChildren = false },
+  { Name = "Blog", URL = "/blog/", HasChildren = false },
+  { Name = "Updates", URL = "/updates/", HasChildren = false },
+]
+github_url = "https://github.com/shekhawatxyz"
+linkedin_url = "https://www.linkedin.com/in/parakram-singh-shekhawat-405a971b7"
+twitter_url = "https://twitter.com/parakramtweets"
+rss_icon = true

@@ -1,10 +1,9 @@
 +++
 date = '2026-07-07T00:00:00+05:30'
 title = 'About'
+layout = 'about'
 +++
 
-I’m Parakram Singh Shekhawat, a programmer who works mostly on Python backend systems.
+I’m Parakram Singh Shekhawat, a programmer interested in machine learning and software systems.
 
-I studied Computer Science and Engineering at MNIT Jaipur. Right now I’m focused on building practical software projects, getting stronger at data structures and algorithms, and improving my backend engineering fundamentals.
-
-This site collects the projects I have built, the code I am working on, and short updates on what I am learning.
+I studied Computer Science and Engineering at MNIT Jaipur. This site is a record of projects I’ve built, things I’m studying, and experiments I’m working through.
