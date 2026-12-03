@@ -2,43 +2,57 @@
 <h1 class="title">Hi, I’m Parakram.</h1>
 
 <p>
-    I’m a programmer who works mostly on Python backend systems. I use this site
-    to collect the projects I build, the code I’m working on, and short updates
-    on what I’m learning.
+    I’m a programmer interested in machine learning and software systems.
+    This site collects projects, experiments, and notes on what I’m learning
+    and building.
 </p>
 
+<h2>Writing</h2>
+{{ $writing := where .Site.RegularPages "Section" "blog" }}
+{{ if gt (len $writing) 0 }}
+<ul class="entries">
+    {{ range first 3 ($writing.ByDate.Reverse) }}
+    <li>
+        <span class="title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </span>
+        <span class="published">
+            <time class="post-list">{{ .Date | time.Format ":date_long" }}</time>
+        </span>
+    </li>
+    {{ end }}
+</ul>
+<p><a href="/blog/">All writing</a></p>
+{{ else }}
 <p>
-    Start with my projects, or read more about me.
+    I’m starting a series documenting my progress through
+    <a href="/blog/fast-ai/">fast.ai</a>.
 </p>
-
-<p>
-    <a href="/projects/">Projects</a> |
-    <a href="/about/">About</a>
-</p>
+{{ end }}
 
 <h2>Projects</h2>
 <div class="posts">
     {{ range first 4 (where .Site.RegularPages "Section" "projects").ByDate.Reverse }}
-        <div class="project">
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            <div class="project-summary">
-                {{ .Summary }}
-            </div>
-        </div>
+    <div class="project">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <div class="project-summary">{{ .Summary }}</div>
+    </div>
     {{ end }}
 </div>
+<p><a href="/projects/">All projects</a></p>
 
 <h2>Recent Updates</h2>
 <ul class="entries">
     {{ range first 5 (where .Site.RegularPages "Section" "updates").ByDate.Reverse }}
-        <li>
-            <span class="title">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            </span>
-            <span class="published">
-                <time class="pull-right post-list">{{ .Date | time.Format ":date_long" }}</time>
-            </span>
-        </li>
+    <li>
+        <span class="title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </span>
+        <span class="published">
+            <time class="post-list">{{ .Date | time.Format ":date_long" }}</time>
+        </span>
+    </li>
     {{ end }}
 </ul>
+<p><a href="/updates/">All updates</a></p>
 {{ end }}

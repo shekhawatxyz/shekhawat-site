@@ -1,0 +1,37 @@
+{{ define "main" -}}
+<h1 class="title">{{ .Title }}</h1>
+{{ with .Content }}
+    {{ . }}
+{{ end }}
+
+{{ with .Sections }}
+<h2>Series</h2>
+<ul class="entries">
+    {{ range .ByTitle }}
+    <li>
+        <span class="title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </span>
+        <span class="published">{{ len .RegularPages }} posts</span>
+    </li>
+    {{ end }}
+</ul>
+{{ end }}
+
+{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ if gt (len $posts) 0 }}
+<h2>Entries</h2>
+<ul class="entries">
+    {{ range $posts }}
+    <li>
+        <span class="title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </span>
+        <span class="published">
+            <time class="post-list">{{ .Date | time.Format ":date_long" }}</time>
+        </span>
+    </li>
+    {{ end }}
+</ul>
+{{ end }}
+{{ end }}

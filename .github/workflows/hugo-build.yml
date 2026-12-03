@@ -1,0 +1,42 @@
+name: Hugo build
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main", "redesign/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        hugo-version: ["0.118.2", "0.147.7"]
+    steps:
+      - name: Check out repository and theme submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ matrix.hugo-version }}
+          extended: true
+
+      - name: Build the site
+        run: hugo --minify
+
+      - name: Smoke-test generated pages
+        run: |
+          test -s public/index.html
+          test -s public/about/index.html
+          test -s public/projects/index.html
+          test -s public/blog/index.html
+          test -s public/blog/fast-ai/index.html
+          test -s public/updates/index.html

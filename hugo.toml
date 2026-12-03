@@ -12,8 +12,8 @@ theme = 'poison'
 	pluralizelisttitles = false
 	menu = [
 		{ Name = "About", URL = "/about/", HasChildren = false },
-		{ Name = "Projects", URL = "/projects/", HasChildren = true, Limit = 10 },
-		{ Name = "Blog", URL = "/blog/", HasChildren = true, Limit = 10 },
+		{ Name = "Projects", URL = "/projects/", HasChildren = false },
+		{ Name = "Blog", URL = "/blog/", HasChildren = false },
 		{ Name = "Updates", URL = "/updates/", HasChildren = false },
 	]
 	github_url = "https://github.com/shekhawatxyz"
