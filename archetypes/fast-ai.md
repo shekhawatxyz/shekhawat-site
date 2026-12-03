@@ -2,5 +2,6 @@
 date = '{{ .Date }}'
 draft = true
 title = '{{ replace .File.ContentBaseName "-" " " | title }}'
-series = "fast.ai"
+series = "AI Journey"
+tags = ["fast.ai"]
 +++
