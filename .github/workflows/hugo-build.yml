@@ -54,14 +54,14 @@ jobs:
               if path.stem == "_index":
                   continue
               text = path.read_text(encoding="utf-8")
-              match = re.search(r"(?m)^date\\s*=\\s*['\\\"]([^'\\\"]+)", text)
+              match = re.search(r"""(?m)^date\s*=\s*['"]([^'"]+)""", text)
               if not match:
                   errors.append(f"{path}: missing date")
               elif match.group(1)[:10] != path.stem:
                   errors.append(f"{path}: filename day {path.stem} != date {match.group(1)}")
 
           if errors:
-              print("\\n".join(errors))
+              print("\n".join(errors))
               sys.exit(1)
           print(f"Checked {len(files) - 1} daily update files: filename and date match.")
           PY
