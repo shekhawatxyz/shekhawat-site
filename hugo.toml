@@ -17,9 +17,7 @@ dark_mode = true
 pluralizelisttitles = false
 menu = [
   { Name = "About", URL = "/about/", HasChildren = false },
-  { Name = "AI Journey", URL = "/series/ai-journey/", HasChildren = false },
   { Name = "Blog", URL = "/blog/", HasChildren = false },
-  { Name = "Projects", URL = "/projects/", HasChildren = false },
   { Name = "Updates", URL = "/updates/", HasChildren = false },
 ]
 github_url = "https://github.com/shekhawatxyz"
