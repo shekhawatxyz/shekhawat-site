@@ -63,6 +63,22 @@
     }
 }
 
+/* Poison's mobile and desktop rules both apply at exactly 48em. */
+@media (width: 48em) {
+    body {
+        height: 100vh !important;
+        overflow: hidden !important;
+    }
+
+    body > .wrapper {
+        flex-direction: row;
+    }
+
+    body.layout-reverse > .wrapper {
+        flex-direction: row-reverse;
+    }
+}
+
 /* Article figures stay within the reading column without cropping. */
 .content .post img {
     display: block;
