@@ -159,6 +159,7 @@ details.sidebar:not([open]) > summary {
 
 .featured-writing h3 {
     margin-top: 0;
+    text-wrap: balance;
 }
 
 .featured-writing p,
