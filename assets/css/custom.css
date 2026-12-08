@@ -1,3 +1,9 @@
+.sidebar-about h1 {
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 400;
+}
+
 /* Keep Poison's desktop layout; compact the stacked sidebar on phones. */
 @media (max-width: 47.999em) {
     .sidebar {
@@ -30,7 +36,6 @@
     }
 
     .sidebar-about h1 {
-        font-size: 1.25rem;
         margin-bottom: 0.25rem;
     }
 
