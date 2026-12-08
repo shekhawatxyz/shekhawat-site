@@ -2,7 +2,7 @@ name: Hugo site checks
 
 on:
   push:
-    branches: ["main", "redesign/**", "codex/**"]
+    branches: ["main"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
