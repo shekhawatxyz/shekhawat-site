@@ -7,6 +7,13 @@ social_image = "/images/lesson-1/openfake-batch.png"
 social_image_alt = "Six examples from the OpenFake training batch with real or fake labels."
 series = "AI Journey"
 tags = ["fast.ai"]
+
+[feature_image]
+small = "/images/lesson-1/openfake-batch-360.webp"
+small_width = 360
+large = "/images/lesson-1/openfake-batch-717.webp"
+width = 717
+height = 499
 +++
 
 Hari Om!

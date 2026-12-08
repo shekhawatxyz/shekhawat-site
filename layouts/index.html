@@ -17,7 +17,15 @@
                 {{ with .Description }}<p>{{ . }}</p>{{ end }}
             </div>
             {{ with .Params.social_image }}
-                <img src="{{ . | relURL }}" alt="{{ $post.Params.social_image_alt | default "" }}" decoding="async">
+                <picture>
+                    {{ with $post.Params.feature_image }}
+                        <source type="image/webp"
+                            srcset="{{ .small | relURL }} {{ .small_width }}w, {{ .large | relURL }} {{ .width }}w"
+                            sizes="(min-width: 66em) 21rem, (min-width: 48em) calc(100vw - 24rem), calc(100vw - 4rem)">
+                    {{ end }}
+                    <img src="{{ . | relURL }}" alt="{{ $post.Params.social_image_alt | default "" }}" decoding="async"
+                        {{ with $post.Params.feature_image }}width="{{ .width }}" height="{{ .height }}"{{ end }}>
+                </picture>
             {{ end }}
         </article>
     {{ end }}
