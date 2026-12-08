@@ -67,6 +67,48 @@ grep -o '<base[^>]*>' public/index.html | grep -Fq 'shekhawat.site' || {
   exit 1
 }
 
+# Check local links and images in rendered page content (not external sites).
+python3 - <<'PY'
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+
+root = Path("public")
+errors = []
+class Links(HTMLParser):
+    in_main = False
+    def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            self.in_main = True
+        if self.in_main and tag in ("a", "img"):
+            attr = dict(attrs)
+            link = attr.get("href" if tag == "a" else "src")
+            if link:
+                self.links.append(link)
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+
+for page in root.rglob("*.html"):
+    parser = Links()
+    parser.links = []
+    parser.feed(page.read_text(encoding="utf-8"))
+    relative = page.relative_to(root).as_posix()
+    base = "https://shekhawat.site/" + relative.removesuffix("index.html")
+    for link in parser.links:
+        if link.startswith("#"):
+            continue
+        url = urlsplit(urljoin(base, link))
+        if url.scheme not in ("http", "https") or url.netloc != "shekhawat.site":
+            continue
+        target = root / unquote(url.path).lstrip("/")
+        if not (target.is_file() or (target / "index.html").is_file()):
+            errors.append(f"{relative}: {link}")
+if errors:
+    raise SystemExit("Broken internal content links:\n" + "\n".join(sorted(set(errors))))
+print("Internal content links and images checked.")
+PY
+
 # Simulate the URL Cloudflare supplies to a branch preview.
 CF_PAGES_BRANCH=preview \
 CF_PAGES_URL=https://preview.example.pages.dev \
