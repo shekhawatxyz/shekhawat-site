@@ -1,0 +1,6 @@
+{{ $scripts := slice
+    (resources.Get "js/light_dark.js")
+    (resources.Get "js/codeblock.js")
+}}
+{{ $bundle := $scripts | resources.Concat "js/site.js" | minify | fingerprint }}
+<script defer src="{{ $bundle.RelPermalink }}"></script>

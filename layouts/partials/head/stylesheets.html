@@ -1,0 +1,9 @@
+{{ $styles := slice
+    (resources.Get "css/poole.css")
+    (resources.Get "css/codeblock.css")
+    (resources.Get "css/hyde.css")
+    (resources.Get "css/poison.css")
+    (resources.Get "css/fonts.css")
+    (resources.Get "css/custom.css")
+    | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}">
