@@ -118,6 +118,38 @@ details.sidebar:not([open]) > summary {
     }
 }
 
+.featured-writing {
+    display: grid;
+    gap: 1.25rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--link-color);
+    border-inline-start-width: 0.25rem;
+    background: color-mix(in srgb, var(--link-color) 7%, var(--bkg-color));
+}
+
+.featured-writing h3 {
+    margin-top: 0;
+}
+
+.featured-writing p,
+.featured-writing img {
+    margin-bottom: 0;
+}
+
+.featured-writing img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+}
+
+@media (min-width: 66em) {
+    .featured-writing:has(img) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    }
+}
+
 /* Article figures stay within the reading column without cropping. */
 .content .post img {
     display: block;
