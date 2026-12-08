@@ -19,7 +19,7 @@ test -d themes/poison || {
 # Build exactly as Cloudflare does for the production branch.
 CF_PAGES_BRANCH=main HUGO_DESTINATION=public ./scripts/cloudflare-build.sh
 
-for path in index.html about/index.html projects/index.html blog/index.html updates/index.html images/digital_cat_art.jpeg; do
+for path in index.html about/index.html projects/index.html blog/index.html blog/lesson-1/index.html series/ai-journey/index.html updates/index.html images/digital_cat_art.jpeg; do
   test -s "public/$path" || {
     echo "Missing generated output: public/$path" >&2
     exit 1
@@ -91,7 +91,7 @@ title = "Series smoke test"
 slug = "series-smoke-test"
 date = "2026-12-01T00:00:00Z"
 draft = false
-series = "fast.ai"
+series = "AI Journey"
 +++
 
 Temporary content used only to verify series navigation.
@@ -110,9 +110,14 @@ if [[ "$series_pages" -lt 1 ]]; then
   exit 1
 fi
 
+grep -Fq '/series/ai-journey/' public/index.html || {
+  echo "AI Journey navigation link is missing." >&2
+  exit 1
+}
+
 grep -Fq 'Other posts in this series' public-series-smoke/blog/series-smoke-test/index.html || {
   echo "Poison's per-post series navigation was not rendered." >&2
   exit 1
 }
 
-echo "Hugo production, preview URL, About content, update dates, archive count, cat asset, and fast.ai series checks passed."
+echo "Hugo production, preview URL, About content, update dates, archive count, cat asset, and AI Journey series checks passed."
