@@ -58,11 +58,6 @@ details.sidebar:not([open]) > summary {
         margin-bottom: 0.25rem;
     }
 
-    .sidebar .lead {
-        font-size: 0.9rem;
-        margin-bottom: 0;
-    }
-
     .sidebar-nav {
         display: flex;
         flex-wrap: wrap;
