@@ -19,12 +19,18 @@ test -d themes/poison || {
 # Build exactly as Cloudflare does for the production branch.
 CF_PAGES_BRANCH=main HUGO_DESTINATION=public ./scripts/cloudflare-build.sh
 
-for path in index.html about/index.html projects/index.html blog/index.html blog/lesson-1/index.html series/ai-journey/index.html updates/index.html images/digital_cat_art.jpeg; do
+for path in index.html about/index.html projects/index.html blog/index.html blog/lesson-1/index.html series/ai-journey/index.html updates/index.html images/mishti-avatar.jpg; do
   test -s "public/$path" || {
     echo "Missing generated output: public/$path" >&2
     exit 1
   }
 done
+
+# Confirm the sidebar references the generated avatar, not the old cat.
+grep -Fq '/images/mishti-avatar.jpg' public/index.html || {
+  echo "Mishti avatar is missing from the generated homepage."
+  exit 1
+}
 
 # Ensure the About section actually renders its Markdown content, not just
 # an empty section archive.
@@ -162,4 +168,4 @@ grep -Fq 'Other posts in this series' public-series-smoke/blog/series-smoke-test
   exit 1
 }
 
-echo "Hugo production, preview URL, About content, update dates, archive count, cat asset, and AI Journey series checks passed."
+echo "Hugo production, preview URL, About content, update dates, archive count, Mishti avatar, and AI Journey series checks passed."
