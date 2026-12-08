@@ -103,3 +103,8 @@
         font-size: 0.85rem;
     }
 }
+
+/* Mishti's artwork already includes its circular frame. */
+.sidebar-about img[src$="/images/mishti-avatar.jpg"] {
+    border: 0;
+}

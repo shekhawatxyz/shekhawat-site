@@ -2,7 +2,7 @@
 
 Personal site built with [Hugo](https://gohugo.io) and the [Poison](https://github.com/lukeorth/poison) theme.
 
-The existing Poison theme, its colour palette, and the cat image are intentionally retained. The site stays static: no frontend framework, package manager, external font service, analytics, or third-party runtime dependency is added.
+The existing Poison theme, its colour palette, and the binary-art avatar are intentionally retained. The site stays static: no frontend framework, package manager, external font service, analytics, or third-party runtime dependency is added.
 
 ## Structure
 
@@ -61,7 +61,7 @@ From the repository root, start Codex with workspace write access and approval f
 codex --sandbox workspace-write --ask-for-approval on-request
 ```
 
-Ask it to inspect the current branch, run `./scripts/check-build.sh`, review the generated routes and report problems. Do not ask it to change the Poison theme, palette, cat image, or deploy the site.
+Ask it to inspect the current branch, run `./scripts/check-build.sh`, review the generated routes and report problems. Do not ask it to change the Poison theme, palette, avatar, or deploy the site.
 
 ## Cloudflare Pages
 
