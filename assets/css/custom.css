@@ -104,7 +104,9 @@
     }
 }
 
-/* Mishti's artwork already includes its circular frame. */
+/* Preserve the full square portrait without clipping. */
 .sidebar-about img[src$="/images/mishti-avatar.jpg"] {
     border: 0;
+    border-radius: 0;
+    object-fit: contain;
 }
