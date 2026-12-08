@@ -1,7 +1,7 @@
 +++
 date = '2026-12-03'
 lastmod = '2026-12-08'
-title = "fast.ai Lesson 1: From Bird Classifiers to AI-Generated Images"
+title = "fast.ai Lesson 1: Is it a bird, is it a plane, is it an AI-generated image or not, maybe?"
 description = "From classifying birds and forests to detecting AI-generated images with ResNet-18."
 social_image = "/images/lesson-1/openfake-batch.png"
 social_image_alt = "Six examples from the OpenFake training batch with real or fake labels."
