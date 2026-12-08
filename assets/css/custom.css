@@ -1,0 +1,64 @@
+/* Keep Poison's desktop layout; compact the stacked sidebar on phones. */
+@media (max-width: 47.999em) {
+    .sidebar {
+        padding: 1rem;
+    }
+
+    .sidebar .sidebar-sticky {
+        position: relative;
+        padding-inline: 0;
+        margin-inline: auto;
+    }
+
+    .sidebar .light-dark {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .sidebar .btn-light-dark {
+        margin: 0;
+        width: 44px;
+        height: 44px;
+    }
+
+    .sidebar-about img {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        margin-bottom: 0.5rem;
+    }
+
+    .sidebar-about h1 {
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .sidebar .lead {
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 0.75rem;
+        margin: 0.5rem 0;
+    }
+
+    .sidebar-nav .heading {
+        margin: 0;
+    }
+
+    .sidebar-nav .heading a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 0.9rem;
+    }
+
+    .sidebar .footnote {
+        margin: 0.25rem 0 0;
+    }
+}
