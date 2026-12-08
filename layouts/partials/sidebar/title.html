@@ -6,12 +6,17 @@
     {{ else if .Site.Params.brand_image }}
         <a href="{{ .Site.BaseURL }}">
             {{ $image := .Site.Params.brand_image }}
+            {{ $srcset := "" }}
             {{ with .Site.Params.brand_image_source }}
                 {{ $original := resources.Get . }}
                 {{ $avatar := $original.Resize "720x720 jpg q92" | resources.Copy (strings.TrimPrefix "/" $image) }}
+                {{ $phone := $original.Resize "144x144 jpg q85" }}
+                {{ $desktop := $original.Resize "360x360 jpg q88" }}
                 {{ $image = $avatar.RelPermalink }}
+                {{ $srcset = printf "%s 144w, %s 360w, %s 720w" $phone.RelPermalink $desktop.RelPermalink $image }}
             {{ end }}
-            <img src="{{ $image }}" alt="{{ .Site.Params.brand_image_alt | default "brand image" }}">
+            <img src="{{ $image }}" alt="{{ .Site.Params.brand_image_alt | default "brand image" }}"
+                {{ with $srcset }}srcset="{{ . }}" sizes="(min-width: 48em) 180px, 72px" width="720" height="720"{{ end }}>
         </a>
     {{ end }}
     {{ if .Site.Params.brand }}
