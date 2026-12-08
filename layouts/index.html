@@ -7,11 +7,9 @@
 <p>I’m working through fast.ai, building backend systems, and studying world models.</p>
 
 <h2>AI Journey</h2>
-{{ $writing := (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
-{{ $ai := where $writing "Params.series" "AI Journey" }}
-{{ if $ai }}
-<ul class="entries">
-    {{ range first 3 $ai }}
+{{ with .Site.GetPage "/series/ai-journey" }}
+<ul class="writing-list">
+    {{ range first 3 .Pages.ByDate.Reverse }}
         <li><span class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span></li>
     {{ end }}
 </ul>
