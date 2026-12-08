@@ -4,6 +4,34 @@
     font-weight: 400;
 }
 
+.site-search {
+    display: flex;
+    gap: 0.5rem;
+    margin-block: 1rem;
+    max-width: 28rem;
+}
+
+.site-search input,
+.site-search button {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--link-color);
+    border-radius: 0.2rem;
+    font: inherit;
+}
+
+.site-search input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bkg-color);
+    color: var(--text-color);
+}
+
+.site-search button {
+    background: var(--link-color);
+    color: var(--bkg-color);
+    cursor: pointer;
+}
+
 .sidebar > summary {
     width: fit-content;
     padding-block: 0.5rem;

@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1 class="title">{{ .Title }}</h1>
+{{ partial "search/form.html" . }}
+<p id="search-status" role="status"></p>
+<ol id="search-results" data-index="{{ (.OutputFormats.Get "json").RelPermalink }}"></ol>
+<noscript><p>Search needs JavaScript. Browse <a href="{{ "blog/" | relURL }}">Blog</a>, <a href="{{ "projects/" | relURL }}">Projects</a>, or <a href="{{ "updates/" | relURL }}">Updates</a>.</p></noscript>
+{{ $search := resources.Get "js/site-search.js" | minify | fingerprint }}
+<script type="module" src="{{ $search.RelPermalink }}"></script>
+{{ end }}

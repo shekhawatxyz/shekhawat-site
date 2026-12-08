@@ -3,6 +3,7 @@
     <aside class="container sidebar-sticky" aria-label="Site sidebar">
         {{ partial "light_dark.html" . }}
         {{ partial "sidebar/title.html" . }}
+        {{ if ne .Section "search" }}{{ partial "search/form.html" . }}{{ end }}
         {{ partial "sidebar/menu.html" . }}
         {{ partial "sidebar/socials.html" . }}
         {{ partial "sidebar/copyright.html" . }}
