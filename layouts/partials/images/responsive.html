@@ -1,0 +1,24 @@
+{{- $src := .src -}}
+{{- $image := .page.Resources.Get $src -}}
+{{- if and (not $image) (strings.HasPrefix $src "/images/") -}}
+    {{- $image = resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- end -}}
+{{- $variants := slice -}}
+{{- with $image -}}
+    {{- $src = .RelPermalink -}}
+    {{- if in (slice "image/jpeg" "image/png") .MediaType.Type -}}
+        {{- $original := . -}}
+        {{- $variants = $variants | append (printf "%s %dw" $src .Width) -}}
+        {{- range slice 360 720 1080 -}}
+            {{- if lt . $original.Width -}}
+                {{- $variant := $original.Resize (printf "%dx" .) -}}
+                {{- $variants = $variants | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .alt }}" decoding="async"
+    {{ with .title }}title="{{ . }}"{{ end }}
+    {{ with .loading }}loading="{{ . }}"{{ end }}
+    {{ if $variants }}width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }}
+    {{ if gt (len $variants) 1 }}srcset="{{ delimit $variants ", " }}" sizes="{{ .sizes }}"{{ end }}>

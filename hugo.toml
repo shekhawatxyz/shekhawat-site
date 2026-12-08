@@ -47,3 +47,11 @@ post_title_color_dark = "#f4e8db"
 link_color_dark = "#dfab7c"
 date_color_dark = "#c4a995"
 list_color_dark = "#d7c1ae"
+
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.mounts]]
+source = "static/images"
+target = "assets/images"
