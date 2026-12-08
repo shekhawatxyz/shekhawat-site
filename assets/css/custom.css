@@ -69,6 +69,25 @@
 }
 
 @media (min-width: 48em) {
+    body {
+        height: auto;
+        overflow: auto;
+    }
+
+    body > .wrapper {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .sidebar,
+    .container.content {
+        overflow: visible;
+    }
+
+    .container.content {
+        min-width: 0;
+    }
+
     .sidebar .sidebar-sticky {
         max-width: 100%;
     }
@@ -76,11 +95,6 @@
 
 /* Poison's mobile and desktop rules both apply at exactly 48em. */
 @media (width: 48em) {
-    body {
-        height: 100vh !important;
-        overflow: hidden !important;
-    }
-
     body > .wrapper {
         flex-direction: row;
     }
