@@ -19,7 +19,7 @@ test -d themes/poison || {
 # Build exactly as Cloudflare does for the production branch.
 CF_PAGES_BRANCH=main HUGO_DESTINATION=public ./scripts/cloudflare-build.sh
 
-for path in index.html about/index.html projects/index.html blog/index.html blog/lesson-1/index.html series/ai-journey/index.html updates/index.html images/mishti-avatar.jpg; do
+for path in index.html about/index.html projects/index.html blog/index.html blog/lesson-1/index.html series/ai-journey/index.html updates/index.html search/index.html search/index.json images/mishti-avatar.jpg; do
   test -s "public/$path" || {
     echo "Missing generated output: public/$path" >&2
     exit 1

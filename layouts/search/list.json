@@ -1,0 +1,13 @@
+{{- $pages := .Site.RegularPages.ByDate.Reverse -}}
+{{- with .Site.GetPage "/about" -}}
+    {{- $pages = $pages | append . -}}
+{{- end -}}
+{{- with .Site.GetPage "/series/ai-journey" -}}
+    {{- $pages = $pages | append . -}}
+{{- end -}}
+{{- $index := slice -}}
+{{- range $pages -}}
+    {{- $description := .Description | default (.Summary | plainify | htmlUnescape | truncate 150) -}}
+    {{- $index = $index | append (dict "title" .Title "url" .RelPermalink "description" $description "text" .Plain) -}}
+{{- end -}}
+{{- $index | jsonify -}}
