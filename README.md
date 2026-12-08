@@ -32,6 +32,14 @@ Both archetypes add `series = "AI Journey"`; the fast.ai archetype also adds a f
 
 Publish by changing `draft = true` to `draft = false` (or removing the draft field). Poison automatically links other entries in the series.
 
+## Git workflow
+
+`main` is the only branch in this repository, locally and on GitHub. This applies to manual changes, downloaded scripts, and changes made by coding agents.
+
+1. Start on `main` with a clean working tree. Run `git pull --ff-only` to sync with GitHub.
+2. Work directly on `main`. Review `git status --short` and `git diff` after making edits or running a script. Commit the intended files and clear any temporary files you created.
+3. Push with `git push origin main`. Check that `git status --short --branch` shows `main` in sync with `origin/main` and no pending changes. Use `git branch --list` and `git ls-remote --heads origin` to verify that `main` is the only branch.
+
 ## Local development
 
 Clone with the theme submodule:
@@ -61,7 +69,7 @@ From the repository root, start Codex with workspace write access and approval f
 codex --sandbox workspace-write --ask-for-approval on-request
 ```
 
-Ask it to inspect the current branch, run `./scripts/check-build.sh`, review the generated routes and report problems. Do not ask it to change the Poison theme, palette, avatar, or deploy the site.
+Ask it to follow the Git workflow above, run `./scripts/check-build.sh`, review the generated routes and report problems. Do not ask it to change the Poison theme, palette, avatar, or deploy the site.
 
 ## Cloudflare Pages
 
@@ -72,4 +80,4 @@ This remains a static Hugo site on the free Cloudflare Pages plan.
 - Build output directory: `public`
 - Root directory: repository root
 
-Cloudflare's current Pages build image defaults to Hugo `0.147.7`. For reproducible builds, set `HUGO_VERSION=0.147.7` in both Production and Preview environments. The GitHub Actions workflow uses the same version. Non-production branches and pull requests receive Cloudflare preview deployments when Git integration is enabled.
+Set `HUGO_VERSION=0.147.7` in the Production environment to match the GitHub Actions workflow.
