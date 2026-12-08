@@ -17,6 +17,7 @@ dark_mode = true
 pluralizelisttitles = false
 menu = [
   { Name = "About", URL = "/about/", HasChildren = false },
+  { Name = "AI Writing", URL = "/series/ai-journey/", HasChildren = false },
   { Name = "Blog", URL = "/blog/", HasChildren = false },
   { Name = "Updates", URL = "/updates/", HasChildren = false },
 ]
