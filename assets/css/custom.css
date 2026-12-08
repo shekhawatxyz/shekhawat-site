@@ -62,3 +62,44 @@
         margin: 0.25rem 0 0;
     }
 }
+
+/* Article figures stay within the reading column without cropping. */
+.content .post img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 1rem auto 0.5rem;
+}
+
+.content .post p:has(> img) + p:has(> em:only-child) {
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.content .post pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 47.999em) {
+    .container.content {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .content .entries li {
+        flex-wrap: wrap;
+        gap: 0 0.5rem;
+    }
+
+    .content .entries li::after {
+        display: none;
+    }
+
+    .content .entries .published {
+        font-size: 0.85rem;
+    }
+}
