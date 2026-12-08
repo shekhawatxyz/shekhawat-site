@@ -1,7 +1,9 @@
 +++
 date = '2026-12-03'
 lastmod = '2026-12-08'
-title = 'Lesson 1'
+title = "fast.ai Lesson 1: Is it a bird, is it a plane? No, it's an AI or not classifier?"
+description = "From classifying birds and forests to detecting AI-generated images with ResNet-18."
+social_image = "/images/lesson-1/openfake-batch.png"
 series = "AI Journey"
 tags = ["fast.ai"]
 +++
@@ -13,9 +15,9 @@ I'm following [Jeremy Howard's 2022 lectures](https://course.fast.ai/Lessons/les
 - [Watch Lesson 1 on YouTube](https://www.youtube.com/watch?v=8SF_h3xF3cE)
 - [My latest experiment — real vs. fake image classifier](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-fake-vs-real-classifier.ipynb)
 
-## Is it a bird? Yes. Is the image AI? Maybe.
+## Starting with birds and forests
 
-The [course](https://course.fast.ai/) is top-down. We start by getting two images from the internet, one of a bird and one of a forest, and then download them in large batches into folders. The images are later cleaned, and we load them into a `DataBlock`. Then we call the vision learner and fine-tune a pretrained ResNet-18 for three epochs.
+The [course](https://course.fast.ai/) is top-down. We start by getting two images from the internet, one of a bird and one of a forest, and then download them in large batches into folders. The images are later cleaned, and we load them into a `DataBlock`. Then we use `vision_learner` to fine-tune a pretrained ResNet-18 for three epochs.
 
 Jeremy's image search function is wonderfully compact:
 
@@ -61,9 +63,9 @@ I first did the course four years ago and never finished it. Looking back, some 
 
 However, the library is delightful. A few lines of code and you have a surprisingly good classifier. My own bird-versus-forest run achieved 96.875% validation accuracy. My next idea was to train it on my own data, and that just ended badly. I wanted to have the classifier distinguish between Sharada and Devanagari scripts.
 
-## Shaivism
+## A detour into Sharada and Devanagari
 
-I am a follower of Trika, a tradition of non-dual Shaivism with an emphasis on spiritual practice. The Indian subcontinent's most widely spoken language is Hindi, which, like many others, descends historically from Sanskrit, which I consider a much better language. Kashmiris and some in the Himalayas used the Sharada script for Sanskrit scriptures, instead of Devanagari, which is the script most people here know of today. I tried getting images of the scripts from `ddgs`, but it would not work.
+I am a follower of Trika, a tradition of non-dual Shaivism with an emphasis on spiritual practice. The Indian subcontinent's most widely spoken language is Hindi, which developed from earlier Indo-Aryan languages. I personally prefer Sanskrit. Kashmiris and some in the Himalayas used the Sharada script for Sanskrit scriptures, instead of Devanagari, which is the script most people here know of today. I tried getting images of the scripts from `ddgs`, but it would not work.
 
 ![Sanskrit manuscript in Sharada script, written on birch bark](https://upload.wikimedia.org/wikipedia/commons/b/b2/Kashmir_Sharada_MS.jpg)
 
@@ -75,9 +77,9 @@ I am a follower of Trika, a tradition of non-dual Shaivism with an emphasis on s
 
 Searches for Sharada script would bring up images of actresses and ads, not the actual data. The actual data, it turns out, requires a lot more tinkering than I could muster given the first lesson's objectives. So naturally I asked a language model for suggestions for what I could do instead that would help me train the thing on something important.
 
-## AI vs. real images
+## Real or AI-generated?
 
-I was suggested to use AI-generated images and see if my classifier could discern between real and fake ones. Now the first problem I had was that of using `ddgs`. The lecture, in order to simplify the data parts, uses the [ddgs library](https://github.com/deedy5/ddgs) to get images, since all the other parts are far more involved. So now I had to get the [Hugging Face Datasets library](https://huggingface.co/docs/datasets/) and the [OpenFake dataset](https://huggingface.co/datasets/ComplexDataLab/OpenFake), use streaming, limit the number of images so as not to wait a long time to train, and do a lot of gluing of things.
+The suggestion was to see if my classifier could distinguish real photographs from AI-generated ones. Now the first problem I had was that of using `ddgs`. The lecture, in order to simplify the data parts, uses the [ddgs library](https://github.com/deedy5/ddgs) to get images, since all the other parts are far more involved. So now I had to get the [Hugging Face Datasets library](https://huggingface.co/docs/datasets/) and the [OpenFake dataset](https://huggingface.co/datasets/ComplexDataLab/OpenFake), use streaming, limit the number of images so as not to wait a long time to train, and do a lot of gluing of things.
 
 ### From image search to a streaming dataset
 
@@ -100,7 +102,7 @@ Once that was done, the next thing that bit me was the Python in it. I had not u
 ```python
 row = next(iter(ds['train']))
 for key, value in row.items():
-    print(key,type(value))
+    print(key, type(value))
 ```
 
 ![A synthetic image from the OpenFake dataset displayed in the notebook](/images/lesson-1/openfake-example.jpg)
@@ -165,7 +167,7 @@ dls = DataBlock(
         valid_name="validation"
     ),
     get_y=parent_label,
-    item_tfms=Resize(192,method='squish')
+    item_tfms=Resize(192, method='squish')
 ).dataloaders(root, bs=32)
 
 dls.show_batch(max_n=6)
@@ -177,7 +179,7 @@ dls.show_batch(max_n=6)
 
 ## Not-so-state-of-the-art results
 
-And I got 55% the first time, 400 images in total, three epochs, 5 percentage points better than a coin flip. I upped the amount to 800, and accuracy went up by roughly 10 more percentage points. I finally made it 4,000 training images and reached **73% validation accuracy**.
+I got 55% the first time: 400 images, three epochs, five percentage points better than a coin flip. I upped the image count to 800, and accuracy went up by roughly 10 percentage points. I finally made it 4,000 training images and reached **73% validation accuracy**.
 
 ```python
 learn = vision_learner(dls, resnet18, metrics=error_rate)
@@ -221,7 +223,7 @@ The [OpenFake paper](https://arxiv.org/html/2509.09495v2) reports an F1 score of
 
 These are not directly comparable metrics or evaluation sets, and my run is nowhere near a proper benchmark reproduction. They do give me an idea of what a serious detector can achieve.
 
-How would I redo it if I had to redo it? Not sure. I learnt a lot and have not written as much code by hand as I wanted to in the past few years. Also, I write each line of my experiment's code by hand. You cannot be a good programmer if you make your codebase a total black box, and unless you are really good and experienced, you should write and understand such code by hand.
+How would I do it differently? Not sure. I learnt a lot and have not written as much code by hand as I wanted to in the past few years. Also, I write each line of my experiment’s code by hand. You cannot be a good programmer if you make your codebase a total black box, and unless you are really good and experienced, you should write and understand such code by hand.
 
 Back to the experiment, it also made clear that there are hard limitations to some experiments. My model did overfit: training loss kept dropping while validation loss rose. I presume I could have eked out better performance had I had my own GPU and more time to experiment.
 
@@ -229,7 +231,7 @@ Back to the experiment, it also made clear that there are hard limitations to so
 
 I use [Kaggle](https://www.kaggle.com/), which gives me a generous free quota of around 30 GPU hours. I turn my GPU on at the very end. Until then, I write and debug with the CPU, and I am fine with that for now. Lesson 2 should not take as much time.
 
-I will also state that modern LLMs and their integrations have made this journey a lot smoother. While I should read documentation, having an LLM help me figure out how to get unstuck is useful. I would get myself quizzed on each roadblock, and that is kinda how I got stuck with iterators, since the streaming dataset returned by `load_dataset` is not exactly a normal dictionary.
+I will also state that modern LLMs and their integrations have made this journey a lot smoother. While I should read documentation, having an LLM help me figure out how to get unstuck is useful. I got myself quizzed on each roadblock, and that is kinda how I got stuck with iterators, since the streaming dataset returned by `load_dataset` is not exactly a normal dictionary.
 
 ## Conclusions
 
