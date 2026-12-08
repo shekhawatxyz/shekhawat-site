@@ -4,3 +4,7 @@
 }}
 {{ $bundle := $scripts | resources.Concat "js/site.js" | minify | fingerprint }}
 <script defer src="{{ $bundle.RelPermalink }}"></script>
+{{ if and .IsPage (not (or .Params.hideToc .Site.Params.hideToc)) (in .TableOfContents "<li>") }}
+    {{ $toc := resources.Get "js/toc.js" | minify | fingerprint }}
+    <script defer src="{{ $toc.RelPermalink }}"></script>
+{{ end }}
