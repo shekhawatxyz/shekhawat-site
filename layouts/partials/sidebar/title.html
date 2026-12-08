@@ -1,5 +1,5 @@
 <div class="sidebar-about">
-    <div class="brand">
+    <h1 class="brand">
         {{ if .Site.Params.remote_brand_image }}
             <a href="{{ .Site.BaseURL }}">
                 <img src="{{ .Site.Params.remote_brand_image }}" alt="brand image">
@@ -20,7 +20,7 @@
                 <h1>{{ .Site.Params.brand }}</h1>
             </a>
         {{ end }}
-    </div>
+    </h1>
     <p class="lead">
     {{ with .Site.Params.description }}{{. | safeHTML}}{{end}}
     </p>
