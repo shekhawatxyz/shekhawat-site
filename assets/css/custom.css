@@ -223,5 +223,6 @@ details.sidebar:not([open]) > summary {
 .sidebar-about img[src$="/images/mishti-avatar.jpg"] {
     border: 0;
     border-radius: 0;
+    height: auto;
     object-fit: contain;
 }
