@@ -4,6 +4,7 @@ lastmod = '2026-12-08'
 title = "fast.ai Lesson 1: From Bird Classifiers to AI-Generated Images"
 description = "From classifying birds and forests to detecting AI-generated images with ResNet-18."
 social_image = "/images/lesson-1/openfake-batch.png"
+social_image_alt = "Six examples from the OpenFake training batch with real or fake labels."
 series = "AI Journey"
 tags = ["fast.ai"]
 +++
