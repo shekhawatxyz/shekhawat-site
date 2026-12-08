@@ -30,6 +30,8 @@ hugo new --kind ai-journey blog/my-experiment.md
 
 Both archetypes add `series = "AI Journey"`; the fast.ai archetype also adds a fast.ai tag. For unrelated essays, use `hugo new blog/my-post.md`.
 
+Add one original JPEG or PNG to `static/images/` and link to it with standard Markdown and descriptive alt text. Hugo builds smaller variants automatically. To feature the image on the homepage, set `social_image` to its site path and add `social_image_alt`.
+
 Publish by changing `draft = true` to `draft = false` (or removing the draft field). Poison automatically links other entries in the series.
 
 ## Git workflow

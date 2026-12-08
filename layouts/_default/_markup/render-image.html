@@ -1,0 +1,8 @@
+{{- partial "images/responsive.html" (dict
+    "page" .Page
+    "src" .Destination
+    "alt" .PlainText
+    "title" .Title
+    "loading" "lazy"
+    "sizes" "(min-width: 48em) min(42rem, calc(100vw - 22rem)), calc(100vw - 2rem)"
+) -}}
