@@ -8,28 +8,33 @@ tags = ["fast.ai"]
 
 Hari Om!
 
+I'm following [Jeremy Howard's 2022 lectures](https://course.fast.ai/Lessons/lesson1.html) rather than working sequentially through [fastbook](https://github.com/fastai/fastbook), because I ran into dependency and compatibility issues with the book's notebooks. For now, I'm using the lecture notebooks as my primary guide.
+
+- [Watch Lesson 1 on YouTube](https://www.youtube.com/watch?v=8SF_h3xF3cE)
+- [My latest experiment — real vs. fake image classifier](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-fake-vs-real-classifier.ipynb)
+
 ## Is it a bird? Yes. Is the image AI? Maybe.
 
 The [course](https://course.fast.ai/) is top-down. We start by getting two images from the internet, one of a bird and one of a forest, and then download them in large batches into folders. The images are later cleaned, and we load them into a `DataBlock`. Then we call the vision learner and fine-tune a pretrained ResNet-18 for three epochs.
 
 Jeremy's image search function is wonderfully compact:
 
-
 ```python
 from ddgs import DDGS
 from fastcore.all import *
 
-def search_images(keywords, max_images=200): return L(DDGS().images(keywords, max_results=max_images)).itemgot('image')
+def search_images(keywords, max_images=200):
+    return L(DDGS().images(
+        keywords, max_results=max_images
+    )).itemgot('image')
 ```
 
 The higher-order functions in [fastai](https://docs.fast.ai/) and [fastcore](https://fastcore.fast.ai/) stand out. For example, `failed.map(Path.unlink)` passes a function to another function and applies it to each failed image. And `DataBlock` takes functions such as `get_image_files` and `parent_label`, rather than requiring me to write the entire data pipeline myself:
-
 
 ```python
 failed = verify_images(get_image_files(path))
 failed.map(Path.unlink)
 ```
-
 
 ```python
 dls = DataBlock(
@@ -47,8 +52,6 @@ dls.show_batch(max_n=6)
 
 *The bird-versus-forest batch from my own notebook.*
 
-
-
 ```python
 learn = vision_learner(dls, resnet18, metrics=error_rate)
 learn.fine_tune(3)
@@ -62,6 +65,14 @@ However, the library is delightful. A few lines of code and you have a surprisin
 
 I am a follower of Trika, a tradition of non-dual Shaivism with an emphasis on spiritual practice. The Indian subcontinent's most widely spoken language is Hindi, which, like many others, descends historically from Sanskrit, which I consider a much better language. Kashmiris and some in the Himalayas used the Sharada script for Sanskrit scriptures, instead of Devanagari, which is the script most people here know of today. I tried getting images of the scripts from `ddgs`, but it would not work.
 
+![Sanskrit manuscript in Sharada script, written on birch bark](https://upload.wikimedia.org/wikipedia/commons/b/b2/Kashmir_Sharada_MS.jpg)
+
+*Sharada (Śāradā): a Kashmiri birch-bark manuscript containing Shaiva ritual texts, probably from the 17th or 18th century. [Source: Wikimedia Commons, public domain](https://commons.wikimedia.org/wiki/File:Kashmir_Sharada_MS.jpg).*
+
+![Sanskrit Rigveda manuscript written in Devanagari script](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/1500-1200_BCE%2C_Rigveda_manuscript_page_sample_v%2C_Sanskrit%2C_Devanagari.jpg/960px-1500-1200_BCE%2C_Rigveda_manuscript_page_sample_v%2C_Sanskrit%2C_Devanagari.jpg)
+
+*Devanagari: a manuscript of the Rigveda. Photo: [Ms Sarah Welch, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1500-1200_BCE,_Rigveda_manuscript_page_sample_v,_Sanskrit,_Devanagari.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), displayed at reduced resolution. These two manuscript images are illustrative, not from my training data.*
+
 Searches for Sharada script would bring up images of actresses and ads, not the actual data. The actual data, it turns out, requires a lot more tinkering than I could muster given the first lesson's objectives. So naturally I asked a language model for suggestions for what I could do instead that would help me train the thing on something important.
 
 ## AI vs. real images
@@ -71,7 +82,6 @@ I was suggested to use AI-generated images and see if my classifier could discer
 ### From image search to a streaming dataset
 
 Instead of getting a list of image URLs through DuckDuckGo, I loaded OpenFake's core dataset using streaming:
-
 
 ```python
 from datasets import load_dataset
@@ -87,7 +97,6 @@ print(type(ds))
 
 Once that was done, the next thing that bit me was the Python in it. I had not used that library and rabbitholed into it pretty hard. I did get a better idea of iterators and generators in Python, but this took a little while, as you can see from the code comparisons.
 
-
 ```python
 row = next(iter(ds['train']))
 for key, value in row.items():
@@ -99,7 +108,6 @@ for key, value in row.items():
 *The first streamed image in my notebook, labelled `fake`.*
 
 The real work came next. Instead of relying on fastai's image downloader, I had to stream examples, count real and fake images separately, resize them, and save them into the correct directories. Here is my actual data preparation cell:
-
 
 ```python
 from datasets import load_dataset
@@ -148,7 +156,6 @@ The resulting dataset had 4,000 training images (2,000 per class) and 100 valida
 
 Thankfully, after all that gluing, I was back to the same fastai abstractions. The main difference was using `GrandparentSplitter` to preserve OpenFake's existing train and validation splits, rather than randomly splitting downloaded photographs.
 
-
 ```python
 dls = DataBlock(
     blocks=(ImageBlock, CategoryBlock),
@@ -172,7 +179,6 @@ dls.show_batch(max_n=6)
 
 And I got 55% the first time, 400 images in total, three epochs, 5 percentage points better than a coin flip. I upped the amount to 800, and accuracy went up by roughly 10 more percentage points. I finally made it 4,000 training images and reached **73% validation accuracy**.
 
-
 ```python
 learn = vision_learner(dls, resnet18, metrics=error_rate)
 learn.fine_tune(5)
@@ -193,8 +199,6 @@ The earlier runs are my approximate recollections; the final run is recorded in 
 | 3 | 0.1990 | 0.9311 | 72% |
 | 4 | 0.0859 | 1.1742 | 71% |
 | 5 | 0.0442 | 1.1074 | 73% |
-
-
 
 ```python
 interp = ClassificationInterpretation.from_learner(learn)
@@ -237,7 +241,7 @@ I also sent my very first [open-source PR](https://github.com/fastai/fastbook/pu
 
 ## Notebooks
 
-- [My real-versus-fake classifier — final run, with outputs](https://github.com/shekhawatxyz/fastai-2022/blob/57c6b2e0af527197659332debc3a4feed76f039d/experiments/lesson01-fake-vs-real-classifier.ipynb)
+- **[My real-versus-fake classifier — latest notebook, with outputs](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-fake-vs-real-classifier.ipynb)** — the 4,000-image experiment. [Exact commit for the results above](https://github.com/shekhawatxyz/fastai-2022/blob/57c6b2e0af527197659332debc3a4feed76f039d/experiments/lesson01-fake-vs-real-classifier.ipynb).
 - [My bird-versus-forest classifier — with outputs](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-bird-classifier.ipynb)
 - [Course notebook — my working copy](https://github.com/shekhawatxyz/fastai-2022/blob/master/part1/00-is-it-a-bird-creating-a-model-from-your-own-data.ipynb)
-- [Clean course notebook — prepared for a fresh run](https://github.com/shekhawatxyz/fastai-2022/blob/master/part1/clean/00-is-it-a-bird-creating-a-model-from-your-own-data.ipynb)
+- [Clean course notebook — optional fresh-run copy](https://github.com/shekhawatxyz/fastai-2022/blob/master/part1/clean/00-is-it-a-bird-creating-a-model-from-your-own-data.ipynb)
