@@ -1,46 +1,30 @@
 {{ define "main" -}}
 <h1 class="title">Hi, I’m Parakram.</h1>
 
-<p>
-    I’m a programmer interested in machine learning and software systems.
-    This site collects projects, experiments, and notes on what I’m learning.
-</p>
+<p>I’m a programmer interested in machine learning and software systems.</p>
 
-<h2>Recent Projects</h2>
+<h2>Currently</h2>
+<p>I’m working through fast.ai, building backend systems, and studying world models.</p>
+
+<h2>AI Journey</h2>
+{{ $writing := (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+{{ $ai := where $writing "Params.series" "AI Journey" }}
+{{ if $ai }}
 <ul class="entries">
-    {{ range first 3 (where .Site.RegularPages "Section" "projects").ByDate.Reverse }}
-        <li>
-            <span class="title">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            </span>
-            <span class="published">
-                <time class="pull-right post-list">{{ .Date | time.Format ":date_long" }}</time>
-            </span>
-        </li>
+    {{ range first 3 $ai }}
+        <li><span class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span></li>
+    {{ end }}
+</ul>
+{{ end }}
+<p><a href="/series/ai-journey/">All AI Journey posts →</a> · <a href="/blog/">All writing →</a></p>
+
+<h2>Selected Projects</h2>
+<ul>
+    {{ range slice "projects/patient-billing" "projects/btech-project" "projects/ai-agents" }}
+        {{ with $.Site.GetPage . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }} — {{ . }}{{ end }}</li>
+        {{ end }}
     {{ end }}
 </ul>
 <p><a href="/projects/">All projects →</a></p>
-
-<h2>Writing</h2>
-{{ $writing := (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
-{{ if $writing }}
-<ul class="entries">
-    {{ range first 3 $writing }}
-        <li>
-            <span class="title">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            </span>
-            <span class="published">
-                <time class="pull-right post-list">{{ .Date | time.Format ":date_long" }}</time>
-            </span>
-        </li>
-    {{ end }}
-</ul>
-{{ else }}
-<p>
-    I’m working through fast.ai. I’ll publish notes here as I turn the lessons
-    into experiments and things I can explain.
-</p>
-{{ end }}
-<p><a href="/blog/">All posts →</a></p>
 {{ end }}

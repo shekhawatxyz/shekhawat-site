@@ -1,6 +1,7 @@
 +++
 date = '2026-07-06T20:08:31+05:30'
-title = 'B.Tech Project'
+title = 'Graph Neural Networks — B.Tech Project'
+description = 'Undergraduate project on graph neural networks.'
 
 +++
 

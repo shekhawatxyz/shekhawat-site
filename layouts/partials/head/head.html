@@ -14,6 +14,14 @@
 
     <!-- META -->
     {{ partial "head/meta.html" . }}
+    {{ if not (or .Params.image .Site.Params.og_image) }}
+    {{ $socialImage := .Params.social_image | default .Site.Params.brand_image }}
+    {{ with $socialImage }}
+    <meta property="og:image" content="{{ . | absURL }}">
+    <meta name="twitter:image" content="{{ . | absURL }}">
+    <meta name="twitter:card" content="{{ if $.Params.social_image }}summary_large_image{{ else }}summary{{ end }}">
+    {{ end }}
+    {{ end }}
 
     <!-- CSS stylesheets -->
     {{ partial "head/stylesheets.html" . }}
