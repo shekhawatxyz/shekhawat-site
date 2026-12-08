@@ -1,0 +1,9 @@
+{{ $toc := .TableOfContents }}
+{{ if in $toc "<li>" }}
+<aside class="article-toc {{ if .Site.Params.layoutReverse }}layout-reverse{{ end }}">
+    <div class="toc-wrapper">
+        <h4>Contents</h4>
+        {{ $toc }}
+    </div>
+</aside>
+{{ end }}
