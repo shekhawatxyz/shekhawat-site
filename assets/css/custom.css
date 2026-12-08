@@ -4,6 +4,25 @@
     font-weight: 400;
 }
 
+.sidebar > summary {
+    width: fit-content;
+    padding-block: 0.5rem;
+    color: var(--sidebar-a-color);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+details.sidebar:not([open]) {
+    align-self: flex-start;
+    width: auto;
+    padding: 1rem;
+    background: transparent;
+}
+
+details.sidebar:not([open]) > summary {
+    color: var(--text-color);
+}
+
 /* Keep Poison's desktop layout; compact the stacked sidebar on phones. */
 @media (max-width: 47.999em) {
     .sidebar {
