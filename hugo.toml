@@ -11,7 +11,7 @@ tag = "tags"
 [params]
 brand = "Parakram Singh Shekhawat"
 brand_image = "/images/mishti-avatar.jpg"
-brand_image_source = "images/mishti.png"
+brand_image_source = "images/mishti-square.png"
 brand_image_alt = "Mishti resting beside books and a lamp, in binary art"
 description = "Projects, experiments, and notes on what I'm learning."
 dark_mode = true
