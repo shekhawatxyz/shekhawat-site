@@ -7,22 +7,30 @@ The existing Poison theme, its colour palette, and the cat image are intentional
 ## Structure
 
 - `content/projects/` — project write-ups
-- `content/blog/` — technical writing, including the fast.ai series
+- `content/blog/` — technical writing, including the AI Journey series
 - `content/updates/` — dated work and study logs
 - `content/about/` — about page
 - `themes/poison/` — pinned Hugo theme submodule
 
-## Fast.ai series
+## AI Journey
 
-Each entry is an ordinary blog post. Poison already supports series navigation through Hugo's `series` taxonomy.
+AI Journey is a recurring series within the blog, accessible from the sidebar and at `/series/ai-journey/`. New posts remain in `content/blog/`, preserving existing URLs.
 
-Create a draft:
+Create a fast.ai lesson draft:
 
 ```sh
-hugo new --kind fast-ai blog/01-first-notes.md
+hugo new --kind fast-ai blog/lesson-2.md
 ```
 
-The archetype adds `series = "fast.ai"`. Publish it by changing `draft = true` to `draft = false` (or removing the draft field). Poison automatically links the other entries in the series.
+Create any other AI Journey draft (experiments, paper reproductions, or study notes):
+
+```sh
+hugo new --kind ai-journey blog/my-experiment.md
+```
+
+Both archetypes add `series = "AI Journey"`; the fast.ai archetype also adds a fast.ai tag. For unrelated essays, use `hugo new blog/my-post.md`.
+
+Publish by changing `draft = true` to `draft = false` (or removing the draft field). Poison automatically links other entries in the series.
 
 ## Local development
 
