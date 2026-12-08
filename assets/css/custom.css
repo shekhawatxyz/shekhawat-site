@@ -63,6 +63,12 @@
     }
 }
 
+@media (min-width: 48em) {
+    .sidebar .sidebar-sticky {
+        max-width: 100%;
+    }
+}
+
 /* Poison's mobile and desktop rules both apply at exactly 48em. */
 @media (width: 48em) {
     body {
