@@ -6,6 +6,7 @@ theme = 'poison'
 
 [taxonomies]
 series = "series"
+tag = "tags"
 
 [params]
 brand = "Parakram Singh Shekhawat"
