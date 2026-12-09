@@ -91,6 +91,10 @@ learn = vision_learner(dls, resnet18, metrics=error_rate)
 learn.fine_tune(4)
 ```
 
+![Four images from my bear classifier training batch.](/images/lesson-2/bear-batch.png)
+
+*The training batch from my notebook, before cleaning.*
+
 ## Data cleaning
 
 You enter the cleaner command, it brings up a manual GUI widget where you can select between labels from the train and validation sets, from the three classes, and you can change the label based on what image belongs where or even remove them. For the teddy bear ones, you find plenty of not-teddy bears and for grizzlies and black bears there were one or two ambiguous photos among the misclassifications, and some of the bear cubs looked like teddy bears.
@@ -103,6 +107,14 @@ interp.plot_top_losses(5, nrows=1)
 cleaner = ImageClassifierCleaner(learn)
 cleaner
 ```
+
+![Confusion matrix from my bear classifier before cleaning.](/images/lesson-2/bear-confusion-matrix.png)
+
+*The confusion matrix from the first training run.*
+
+![Five bear images with the highest losses, showing predictions and actual labels.](/images/lesson-2/bear-top-losses.png)
+
+*The five highest-loss images I looked at before cleaning the data.*
 
 The [confusion matrix](https://docs.fast.ai/interpret.html) shows which classes the model confuses; [ImageClassifierCleaner](https://docs.fast.ai/vision.widgets.html) lets you inspect individual images. Jeremy ended up using the pets dataset for the deployment demonstration. You need to run some more commands and then train again for the changes to set in.
 
