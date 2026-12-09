@@ -20,9 +20,6 @@ Hari Om!
 
 I am following [Jeremy Howard's 2022 lectures](https://course.fast.ai/Lessons/lesson1.html) for now since I ran into dependency issues with [fastbook](https://github.com/fastai/fastbook).
 
-- [Watch Lesson 1 on YouTube](https://www.youtube.com/watch?v=8SF_h3xF3cE)
-- [My real-vs-fake classifier notebook](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-fake-vs-real-classifier.ipynb)
-
 ## Starting with birds and forests
 
 The [course](https://course.fast.ai/) is top-down. We start by getting images of birds and forests from the internet and then download and store them in large batches in folders. The images are later cleaned and we load them into a `DataBlock`. Then we call `vision_learner`, where we fine-tune a pretrained ResNet-18 for 3 epochs.
