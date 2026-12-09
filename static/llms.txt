@@ -22,6 +22,12 @@ This site is a first-person record of work and learning. The AI Journey is an ev
 - [Clean lesson notebook](https://github.com/shekhawatxyz/fastai-2022/blob/master/part1/clean/00-is-it-a-bird-creating-a-model-from-your-own-data.ipynb)
 - [Bird-classifier experiment](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-bird-classifier.ipynb)
 
+- [Lesson 2](https://shekhawat.site/blog/lesson-2/): Bear classifier, data cleaning and CPU inference with Gradio on Hugging Face Spaces.
+- [Lesson 2 lecture (YouTube)](https://www.youtube.com/watch?v=F4tvM4Vb3A0)
+- [My bear classifier notebook](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson02-bear-classifier.ipynb)
+- [Bear classifier demo](https://huggingface.co/spaces/parakram/bear)
+- [Lesson 2 source (Markdown)](https://raw.githubusercontent.com/shekhawatxyz/shekhawat-site/main/content/blog/lesson-2.md)
+
 ## Source repositories
 
 - [Website source](https://github.com/shekhawatxyz/shekhawat-site)

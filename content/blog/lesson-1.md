@@ -67,7 +67,7 @@ learn = vision_learner(dls, resnet18, metrics=error_rate)
 learn.fine_tune(3)
 ```
 
-I first did the course 4 years ago and never finished it. Looking back, some things stick out. The fastai lib has a lot of higher-order functions. In order to do ML properly, you need high-level libraries to manage the lower-level optimisations, which is what fastai offers on top of [PyTorch](https://pytorch.org/) very well. The only small issues I faced were having to look at the documentation for each library and playing around with them before I ran the code. I was somewhat hesitant as I do not know how much of an investment is correct upfront in the first lesson and if this deserves as much immediate attention as, let's say, gaps in fundamental Python.
+I first did the course 4 years ago and never finished it. The higher-order functions in fastai still stick out to me. In order to do ML properly, you need high-level libraries to manage the lower-level optimisations, which is what fastai offers on top of [PyTorch](https://pytorch.org/) very well. The only small issues I faced were having to look at the documentation for each library and play around before I ran the code. I was somewhat hesitant as I do not know how much time to invest in this upfront, given, let's say, my gaps in fundamental Python.
 
 However, the library is delightful, a few lines of code and you got a classifier with 96.875% validation accuracy in my bird-versus-forest run. My next idea was to train it on my own data and that just ended badly. I wanted to have the classifier distinguish between Sharada and Devanagari scripts.
 
@@ -83,7 +83,7 @@ I am a follower of Trika, a practice-heavy spiritual tradition of non-dual Shaiv
 
 *Devanagari: a manuscript of the Rigveda. Photo: [Ms Sarah Welch, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1500-1200_BCE,_Rigveda_manuscript_page_sample_v,_Sanskrit,_Devanagari.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), displayed at reduced resolution. These two manuscript images are illustrative, not from my training data.*
 
-Searches for Sharada script would bring up images of actresses and ads, not the actual data, and the actual data, it turns out, requires a lot more tinkering than what I could muster given the first lesson's objectives. So naturally I asked a language model for suggestions for what I could do instead that would help me train the thing on something important.
+Searches for Sharada script would bring up images of actresses and ads. Getting the actual data, it turns out, requires a lot more tinkering than I could muster given the first lesson's objectives. So naturally I asked a language model for suggestions for what I could do instead that would help me train the thing on something important.
 
 ## AI vs real images
 
@@ -231,7 +231,7 @@ The [OpenFake paper](https://arxiv.org/html/2509.09495v2) reports an F1 score of
 
 My run uses a much smaller subset and a different evaluation split, and F1 and accuracy are different metrics. So I cannot really compare the two directly, but it gives me some idea of how much better the published classifier is.
 
-How would I redo it if I had to redo it? Not sure, I learnt a lot and have not written as much code by hand as I wanted to in the past few years. Also, I write each line of code here by hand. You cannot be a good programmer if you make your codebase a total black box, and unless you are really good and experienced, you should write and understand such code by hand.
+How would I redo it? Not sure, I learnt a lot and have not written as much code by hand as I wanted to in the past few years. Also, I write each line of code here by hand. You cannot be a good programmer if you make your codebase a total black box, and unless you are really good and experienced, you should write and understand such code by hand.
 
 Back to the experiment, it also made clear that there are hard limitations to some experiments. My model did overfit (training loss kept going down while validation loss went up), but I presume I could have eked out better performance had I had my own GPU.
 
@@ -239,11 +239,11 @@ Back to the experiment, it also made clear that there are hard limitations to so
 
 I use [Kaggle](https://www.kaggle.com/), it has a generous free tier of around 30 GPU hours per week. I turn my GPU on at the very end; until then, I write and debug with just the CPU and I am fine with that for now. Lesson 2 should not take as much time.
 
-I will also state that modern LLMs and their integrations have made this journey a lot smoother. While I should read documentation, having an LLM help me figure out how to get unstuck is useful. I would get myself quizzed on each roadblock and that is kinda how I got stuck with iterators since the streaming dataset returned by `load_dataset` is not exactly a normal dict.
+Modern LLMs and their integrations have made this journey a lot smoother. While I should read documentation, having an LLM help me figure out how to get unstuck is useful. I would get myself quizzed on each roadblock and that is kinda how I got stuck with iterators since the streaming dataset returned by `load_dataset` is not exactly a normal dict.
 
 ## Conclusions
 
-4 years ago I was scared to code frankly, even though I did finish uni with a bachelor's in CS. It is astounding how many of the practices that were used then in deep learning and nowhere else are now very common. Every programmer, good or bad, is aware of fine-tuning now and how it works due to the explosion of LLMs. The negative is GPU availability, [Colab](https://colab.research.google.com/) is basically useless for free GPU stuff.
+4 years ago I was scared to code frankly, even though I did finish uni with a bachelor's in CS. It is astounding how many of the practices that were used then in deep learning and nowhere else are now very common. Every programmer, good or bad, is aware of fine-tuning now and how it works due to the explosion of LLMs. The negative is GPU availability; [Colab](https://colab.research.google.com/) is basically useless for free GPU stuff.
 
 This was just a notebook, my blog will probably be read by 0 people who actually do AI stuff as their job but I want to document my journey. [Chris Olah's blog](https://colah.github.io/) is still used by many to understand things he wrote about and I should try the same.
 
