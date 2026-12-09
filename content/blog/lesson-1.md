@@ -21,7 +21,7 @@ Hari Om!
 I am following [Jeremy Howard's 2022 lectures](https://course.fast.ai/Lessons/lesson1.html) for now since I ran into dependency issues with [fastbook](https://github.com/fastai/fastbook).
 
 - [Watch Lesson 1 on YouTube](https://www.youtube.com/watch?v=8SF_h3xF3cE)
-- [My latest experiment — real vs. fake image classifier](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-fake-vs-real-classifier.ipynb)
+- [My real-vs-fake classifier notebook](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-fake-vs-real-classifier.ipynb)
 
 ## Starting with birds and forests
 
@@ -245,13 +245,14 @@ Modern LLMs and their integrations have made this journey a lot smoother. While 
 
 4 years ago I was scared to code frankly, even though I did finish uni with a bachelor's in CS. It is astounding how many of the practices that were used then in deep learning and nowhere else are now very common. Every programmer, good or bad, is aware of fine-tuning now and how it works due to the explosion of LLMs. The negative is GPU availability; [Colab](https://colab.research.google.com/) is basically useless for free GPU stuff.
 
-This was just a notebook, my blog will probably be read by 0 people who actually do AI stuff as their job but I want to document my journey. [Chris Olah's blog](https://colah.github.io/) is still used by many to understand things he wrote about and I should try the same.
+This was just a notebook, but I want to document my journey. [Chris Olah's blog](https://colah.github.io/) is still used by many to understand things he wrote about and I should try the same.
 
-I also sent my very first [open-source PR](https://github.com/fastai/fastbook/pull/718) where I simply updated the code for a newer dependency, not a real PR but if Jeremy and co. accept it, I would be a proud open-source contributor. Jk jk lol. Anyway, time for the second lesson.
+I also sent my very first [open-source PR](https://github.com/fastai/fastbook/pull/718) where I simply updated the code for a newer dependency, and if Jeremy and co. accept it, I would be a proud open-source contributor. Jk jk lol. Anyway, time for the second lesson.
 
-## Notebooks
+## Notebooks and resources
 
 - **[My real-versus-fake classifier — latest notebook, with outputs](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-fake-vs-real-classifier.ipynb)** — the 4,000-image experiment. [Exact commit for the results above](https://github.com/shekhawatxyz/fastai-2022/blob/57c6b2e0af527197659332debc3a4feed76f039d/experiments/lesson01-fake-vs-real-classifier.ipynb).
 - [My bird-versus-forest classifier — with outputs](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-bird-classifier.ipynb)
 - [Course notebook — my working copy](https://github.com/shekhawatxyz/fastai-2022/blob/master/part1/00-is-it-a-bird-creating-a-model-from-your-own-data.ipynb)
 - [Clean course notebook — optional fresh-run copy](https://github.com/shekhawatxyz/fastai-2022/blob/master/part1/clean/00-is-it-a-bird-creating-a-model-from-your-own-data.ipynb)
+- [Jeremy's Lesson 1 lecture and resources](https://course.fast.ai/Lessons/lesson1.html) ([YouTube](https://www.youtube.com/watch?v=8SF_h3xF3cE))

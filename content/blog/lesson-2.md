@@ -193,7 +193,7 @@ The [requirements.txt](https://huggingface.co/spaces/parakram/bear/blob/main/req
 
 I already have had a Hugging Face account for a while. I even have some dormant Spaces there. The build did not work the first time since there was another compatibility issue; after fixing that in the browser, it took 5 minutes and worked as intended.
 
-[Try the bear classifier on my Hugging Face Space.](https://huggingface.co/spaces/parakram/bear)
+[Try the bear classifier on my Hugging Face Space.](https://huggingface.co/spaces/parakram/bear) 🤗
 
 ## Conclusion
 
@@ -201,8 +201,15 @@ This lesson was brutally hard for me years ago, even in 2023 when I tried doing 
 
 We learn by getting a better understanding of the things we do, we attach hooks, play around and things become clear. Programming for many is a chicken-and-egg situation where you need to be a programmer to read error logs and debug, and you need to be able to read error logs and debug to be a programmer.
 
-I really suggest people do another pass on this if they are unclear. My blog posts are sometimes haphazard, I am simply trying to post what I can without much of a filter. I would have benefited from a blog like this and if it can help others, then I would feel happy. I still do not understand literally every single line of code right down to the underlying C code, but I get the first layer well enough.
+I really suggest people do another pass on this if they are unclear. I would have benefited from a blog like this and if it can help others, then I would feel happy. I still do not understand literally every single line of code right down to the underlying C code, but I get the first layer well enough.
 
 You need momentum to keep going, I never went past doing Lesson 5 by hand. Writing posts is a good way to ensure that others can see what I am doing. I would like to thank the team over at fast.ai, past and present. This is one of the more enjoyable things I have done programming-wise due to the top-down structure. On to [Lesson 3](https://course.fast.ai/Lessons/lesson3.html), where we train a model in Excel and get into the foundations of neural networks.
 
 Excel, Simon Peyton Jones called it a functional language. GUIs scare me nowadays a lot more than plain TUIs.
+
+## Notebooks and resources
+
+- **[My bear classifier — with outputs](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson02-bear-classifier.ipynb)** ([Open in Colab](https://colab.research.google.com/github/shekhawatxyz/fastai-2022/blob/master/experiments/lesson02-bear-classifier.ipynb))
+- [Jeremy's Lesson 2 lecture and notebooks](https://course.fast.ai/Lessons/lesson2.html#resources) ([YouTube](https://www.youtube.com/watch?v=F4tvM4Vb3A0))
+- [My Hugging Face Space — bear classifier](https://huggingface.co/spaces/parakram/bear) ([source files](https://huggingface.co/spaces/parakram/bear/tree/main))
+- [fastbook PR #704 — Chapter 2 image search fix](https://github.com/fastai/fastbook/pull/704)
