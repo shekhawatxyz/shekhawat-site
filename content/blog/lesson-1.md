@@ -1,6 +1,6 @@
 +++
 date = '2026-12-03'
-lastmod = '2026-12-08'
+lastmod = '2026-12-09'
 title = "fast.ai Lesson 1: Is it a bird, is it a plane, is it an AI-generated image or not, maybe?"
 description = "From classifying birds and forests to detecting AI-generated images with ResNet-18."
 social_image = "/images/lesson-1/openfake-batch.png"
@@ -18,16 +18,16 @@ height = 499
 
 Hari Om!
 
-I'm following [Jeremy Howard's 2022 lectures](https://course.fast.ai/Lessons/lesson1.html) rather than working sequentially through [fastbook](https://github.com/fastai/fastbook), because I ran into dependency and compatibility issues with the book's notebooks. For now, I'm using the lecture notebooks as my primary guide.
+I am following [Jeremy Howard's 2022 lectures](https://course.fast.ai/Lessons/lesson1.html) for now since I ran into dependency issues with [fastbook](https://github.com/fastai/fastbook).
 
 - [Watch Lesson 1 on YouTube](https://www.youtube.com/watch?v=8SF_h3xF3cE)
 - [My latest experiment — real vs. fake image classifier](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson01-fake-vs-real-classifier.ipynb)
 
 ## Starting with birds and forests
 
-The [course](https://course.fast.ai/) is top-down. We start by searching for images of birds and forests, and then download them in large batches into folders. The images are later cleaned, and we load them into a `DataBlock`. Then we use `vision_learner` to fine-tune a pretrained ResNet-18 for three epochs.
+The [course](https://course.fast.ai/) is top-down. We start by getting images of birds and forests from the internet and then download and store them in large batches in folders. The images are later cleaned and we load them into a `DataBlock`. Then we call `vision_learner`, where we fine-tune a pretrained ResNet-18 for 3 epochs.
 
-Jeremy's image search function is wonderfully compact:
+The search function is quite small:
 
 ```python
 from ddgs import DDGS
@@ -39,7 +39,7 @@ def search_images(keywords, max_images=200):
     )).itemgot('image')
 ```
 
-The higher-order functions in [fastai](https://docs.fast.ai/) and [fastcore](https://fastcore.fast.ai/) stand out. For example, `failed.map(Path.unlink)` passes a function to another function and applies it to each failed image. And `DataBlock` takes functions such as `get_image_files` and `parent_label`, rather than requiring me to write the entire data pipeline myself:
+One thing that sticks out is the number of higher-order functions in [fastai](https://docs.fast.ai/) and [fastcore](https://fastcore.fast.ai/). For example, in `failed.map(Path.unlink)` we pass a function as an argument and apply it to each failed image. In `DataBlock`, we also pass functions like `get_image_files` and `parent_label`.
 
 ```python
 failed = verify_images(get_image_files(path))
@@ -67,13 +67,13 @@ learn = vision_learner(dls, resnet18, metrics=error_rate)
 learn.fine_tune(3)
 ```
 
-I first did the course four years ago and never finished it. Looking back, some things stick out. The fastai library has a lot of higher-order functions. In order to do ML properly, you need high-level libraries to manage the lower-level optimisations, which is what fastai offers on top of [PyTorch](https://pytorch.org/) very well. The only small issues I faced were having to look at the documentation for each library and playing around with them before I ran the code. I was somewhat hesitant, as I do not know how much of an investment is correct upfront in the first lesson, and whether this deserves as much immediate attention as, let's say, gaps in fundamental Python.
+I first did the course 4 years ago and never finished it. Looking back, some things stick out. The fastai lib has a lot of higher-order functions. In order to do ML properly, you need high-level libraries to manage the lower-level optimisations, which is what fastai offers on top of [PyTorch](https://pytorch.org/) very well. The only small issues I faced were having to look at the documentation for each library and playing around with them before I ran the code. I was somewhat hesitant as I do not know how much of an investment is correct upfront in the first lesson and if this deserves as much immediate attention as, let's say, gaps in fundamental Python.
 
-However, the library is delightful. A few lines of code and you have a surprisingly good classifier. My own bird-versus-forest run achieved 96.875% validation accuracy. My next idea was to train it on my own data, and that just ended badly. I wanted to have the classifier distinguish between Sharada and Devanagari scripts.
+However, the library is delightful, a few lines of code and you got a classifier with 96.875% validation accuracy in my bird-versus-forest run. My next idea was to train it on my own data and that just ended badly. I wanted to have the classifier distinguish between Sharada and Devanagari scripts.
 
-## A detour into Sharada and Devanagari
+## Shaivism
 
-I am a follower of Trika, a tradition of non-dual Shaivism with an emphasis on spiritual practice. The Indian subcontinent's most widely spoken language is Hindi, which developed from earlier Indo-Aryan languages. I personally prefer Sanskrit. Kashmiris and some in the Himalayas used the Sharada script for Sanskrit scriptures, instead of Devanagari, which is the script most people here know of today. I tried getting images of the scripts from `ddgs`, but it would not work.
+I am a follower of Trika, a practice-heavy spiritual tradition of non-dual Shaivism. The Indian subcontinent's most widely spoken language is Hindi, which descends from earlier Indo-Aryan languages; I think Sanskrit is a much better language. Kashmiris and some in the Himalayas used the Sharada script for Sanskrit scriptures, instead of Devanagari, which is the script most people here know of today. I tried getting images of the scripts from `ddgs` but it would not work.
 
 ![Sanskrit manuscript in Sharada script, written on birch bark](https://upload.wikimedia.org/wikipedia/commons/b/b2/Kashmir_Sharada_MS.jpg)
 
@@ -83,15 +83,15 @@ I am a follower of Trika, a tradition of non-dual Shaivism with an emphasis on s
 
 *Devanagari: a manuscript of the Rigveda. Photo: [Ms Sarah Welch, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1500-1200_BCE,_Rigveda_manuscript_page_sample_v,_Sanskrit,_Devanagari.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), displayed at reduced resolution. These two manuscript images are illustrative, not from my training data.*
 
-Searches for Sharada script would bring up images of actresses and ads, not the actual data. The actual data, it turns out, requires a lot more tinkering than I could muster given the first lesson's objectives. So naturally I asked a language model for suggestions for what I could do instead that would help me train the thing on something important.
+Searches for Sharada script would bring up images of actresses and ads, not the actual data, and the actual data, it turns out, requires a lot more tinkering than what I could muster given the first lesson's objectives. So naturally I asked a language model for suggestions for what I could do instead that would help me train the thing on something important.
 
-## Real or AI-generated?
+## AI vs real images
 
-The suggestion was to see if my classifier could distinguish real photographs from AI-generated ones. Now the first problem I had was that of using `ddgs`. The lecture, in order to simplify the data parts, uses the [ddgs library](https://github.com/deedy5/ddgs) to get images, since all the other parts are far more involved. So now I had to get the [Hugging Face Datasets library](https://huggingface.co/docs/datasets/) and the [OpenFake dataset](https://huggingface.co/datasets/ComplexDataLab/OpenFake), use streaming, limit the number of images so as not to wait a long time to train, and do a lot of gluing of things.
+I was advised to use AI-generated images and see if my classifier could discern between real and fake ones. Now the first problem I had was that of using `ddgs`. The lecture, in order to simplify the data parts, uses an image search function (I use the [ddgs library](https://github.com/deedy5/ddgs)) to get images since all the other parts are far more involved. So now I had to get the [Hugging Face Datasets library](https://huggingface.co/docs/datasets/) and the [OpenFake dataset](https://huggingface.co/datasets/ComplexDataLab/OpenFake), use streaming, limit the number of images so as not to wait a long time to train, and do a lot of gluing of things.
 
 ### From image search to a streaming dataset
 
-Instead of getting a list of image URLs through DuckDuckGo, I loaded OpenFake's core dataset using streaming:
+Here is how I loaded OpenFake's core dataset using streaming:
 
 ```python
 from datasets import load_dataset
@@ -105,7 +105,7 @@ ds = load_dataset(
 print(type(ds))
 ```
 
-Once that was done, the next thing that bit me was the Python in it. I had not used that library and rabbitholed into it pretty hard. I did get a better idea of iterators and generators in Python, but this took a little while, as you can see from the code comparisons.
+Once that was done, the next thing that bit me was the Python in it. I had not used that lib and rabbitholed into it pretty hard. I did get a better idea of iterators and generators in Python but this took a little while, as you can see from the code comparisons.
 
 ```python
 row = next(iter(ds['train']))
@@ -117,7 +117,7 @@ for key, value in row.items():
 
 *The first streamed image in my notebook, labelled `fake`.*
 
-The real work came next. Instead of relying on fastai's image downloader, I had to stream examples, count real and fake images separately, resize them, and save them into the correct directories. Here is my actual data preparation cell:
+This is the bit I had to write for getting the images into the folders. I had to keep a count for each class, do the resizing and save the images. The image column gives me a [Pillow](https://pillow.readthedocs.io/) image and I convert it to RGB before using `thumbnail` to resize it to fit within 512 by 512 pixels, keeping the aspect ratio.
 
 ```python
 from datasets import load_dataset
@@ -162,9 +162,9 @@ for split, limit in limits.items():
     print(split, counts)
 ```
 
-The resulting dataset had 4,000 training images (2,000 per class) and 100 validation images (50 per class). All 4,100 images passed `verify_images`.
+I ended up with 4,000 training images (2,000 per class) and 100 validation images (50 per class). All 4,100 images passed `verify_images`.
 
-Thankfully, after all that gluing, I was back to the same fastai abstractions. The main difference was using `GrandparentSplitter` to preserve OpenFake's existing train and validation splits, rather than randomly splitting downloaded photographs.
+After all that gluing, I could use the same fastai stuff again. I used `GrandparentSplitter` here since OpenFake already has train and validation splits and I have them in separate folders.
 
 ```python
 dls = DataBlock(
@@ -187,7 +187,7 @@ dls.show_batch(max_n=6)
 
 ## Not-so-state-of-the-art results
 
-I got 55% the first time: 400 images, three epochs, five percentage points better than a coin flip. I upped the image count to 800, and accuracy went up by roughly 10 percentage points. I finally made it 4,000 training images and reached **73% validation accuracy**.
+And I got 55% the first time, 400 training images in total, 3 epochs, 5 percentage points better than a coin flip. Upped the amount to 800, accuracy went up by 10 more percentage points roughly. I finally made it 4,000 training images and got **73% validation accuracy**.
 
 ```python
 learn = vision_learner(dls, resnet18, metrics=error_rate)
@@ -200,7 +200,7 @@ learn.fine_tune(5)
 | 800 | ~65% |
 | 4,000 | 73% |
 
-The earlier runs are my approximate recollections; the final run is recorded in the notebook. It used a Tesla T4, ResNet-18, and five fine-tuning epochs (after the initial frozen training epoch).
+The earlier runs are what I remember, the final run is in the notebook. Tesla T4, ResNet-18 and 5 fine-tuning epochs after the initial frozen epoch.
 
 | Epoch | Training loss | Validation loss | Validation accuracy |
 | ---: | ---: | ---: | ---: |
@@ -229,25 +229,25 @@ The [OpenFake paper](https://arxiv.org/html/2509.09495v2) reports an F1 score of
 | OpenFake SwinV2-Small — published benchmark | 99.2% F1 |
 | OpenFake SwinV2-Small — in-the-wild test | 96.2% accuracy; 85.7% F1 |
 
-These are not directly comparable metrics or evaluation sets, and my run is nowhere near a proper benchmark reproduction. They do give me an idea of what a serious detector can achieve.
+My run uses a much smaller subset and a different evaluation split, and F1 and accuracy are different metrics. So I cannot really compare the two directly, but it gives me some idea of how much better the published classifier is.
 
-How would I do it differently? Not sure. I learnt a lot and have not written as much code by hand as I wanted to in the past few years. Also, I write each line of my experiment’s code by hand. You cannot be a good programmer if you make your codebase a total black box, and unless you are really good and experienced, you should write and understand such code by hand.
+How would I redo it if I had to redo it? Not sure, I learnt a lot and have not written as much code by hand as I wanted to in the past few years. Also, I write each line of code here by hand. You cannot be a good programmer if you make your codebase a total black box, and unless you are really good and experienced, you should write and understand such code by hand.
 
-Back to the experiment, it also made clear that there are hard limitations to some experiments. My model did overfit: training loss kept dropping while validation loss rose. I presume I could have eked out better performance had I had my own GPU and more time to experiment.
+Back to the experiment, it also made clear that there are hard limitations to some experiments. My model did overfit (training loss kept going down while validation loss went up), but I presume I could have eked out better performance had I had my own GPU.
 
 ## Resources and GPUs
 
-I use [Kaggle](https://www.kaggle.com/), which gives me a generous free quota of around 30 GPU hours. I turn my GPU on at the very end. Until then, I write and debug with the CPU, and I am fine with that for now. Lesson 2 should not take as much time.
+I use [Kaggle](https://www.kaggle.com/), it has a generous free tier of around 30 GPU hours per week. I turn my GPU on at the very end; until then, I write and debug with just the CPU and I am fine with that for now. Lesson 2 should not take as much time.
 
-I will also state that modern LLMs and their integrations have made this journey a lot smoother. While I should read documentation, having an LLM help me figure out how to get unstuck is useful. I got myself quizzed on each roadblock, and that is kinda how I got stuck with iterators, since the streaming dataset returned by `load_dataset` is not exactly a normal dictionary.
+I will also state that modern LLMs and their integrations have made this journey a lot smoother. While I should read documentation, having an LLM help me figure out how to get unstuck is useful. I would get myself quizzed on each roadblock and that is kinda how I got stuck with iterators since the streaming dataset returned by `load_dataset` is not exactly a normal dict.
 
 ## Conclusions
 
-Four years ago, I was scared to code, frankly, even though I did finish uni with a bachelor's in CS. It is astounding how many of the practices that were used then in deep learning and nowhere else are now very common. Every programmer, good or bad, is aware of fine-tuning now and how it works due to the explosion of LLMs. The negative is GPU availability: [Colab](https://colab.research.google.com/) is basically useless for my free GPU needs.
+4 years ago I was scared to code frankly, even though I did finish uni with a bachelor's in CS. It is astounding how many of the practices that were used then in deep learning and nowhere else are now very common. Every programmer, good or bad, is aware of fine-tuning now and how it works due to the explosion of LLMs. The negative is GPU availability, [Colab](https://colab.research.google.com/) is basically useless for free GPU stuff.
 
-This was just a notebook. My blog will probably be read by zero people who actually do AI stuff as their job, but I want to document my journey. [Chris Olah's blog](https://colah.github.io/) is still used by many to understand things he wrote about, and I should try the same.
+This was just a notebook, my blog will probably be read by 0 people who actually do AI stuff as their job but I want to document my journey. [Chris Olah's blog](https://colah.github.io/) is still used by many to understand things he wrote about and I should try the same.
 
-I also sent my very first [open-source PR](https://github.com/fastai/fastbook/pull/718), where I simply updated the code for a newer dependency. Not a real PR, but if Jeremy and co. accept it, I would be a proud open-source contributor. Jk jk lol. Anyway, time for the second lesson.
+I also sent my very first [open-source PR](https://github.com/fastai/fastbook/pull/718) where I simply updated the code for a newer dependency, not a real PR but if Jeremy and co. accept it, I would be a proud open-source contributor. Jk jk lol. Anyway, time for the second lesson.
 
 ## Notebooks
 
