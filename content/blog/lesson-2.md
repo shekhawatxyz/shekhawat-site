@@ -11,9 +11,9 @@ tags = ["fast.ai"]
 
 Hari Om!
 
-This is a loose account of the [second lesson of the 2022 fast.ai video lecture series](https://course.fast.ai/Lessons/lesson2.html). As with [Lesson 1](/blog/lesson-1/), I am following the lectures rather than [fastbook](https://github.com/fastai/fastbook). Here the main aim is to put our model into production. We train a model to classify images, which takes up a lot of GPU time, and then we also want this to work for people. Most people who would use your web app or, if you are a good programmer, native app would simply not have the GPU resources, and you also do not need them for this model.
+This is my account of working through the [second lesson of the 2022 fast.ai video lecture series](https://course.fast.ai/Lessons/lesson2.html). As with [Lesson 1](/blog/lesson-1/), I am following the lectures rather than [fastbook](https://github.com/fastai/fastbook). Here the main aim is to train a model and put it into production. Most people who would use your web app or, if you are a good programmer, native app would simply not have the GPU resources.
 
-What happens is that once the model is done training, the smaller ones, like this image classification one, can be run on simple CPUs for inference, as all the heavy lifting of adjusting the weights has already been done by us. In this lesson Jeremy uses [Gradio](https://www.gradio.app/) and [Hugging Face Spaces](https://huggingface.co/spaces) for simple free deployments. The good part about the current day is that LLMs are great for total noobs and you can have them guide you to a successful deployment, and you can learn each and every command they use, which would make you a better programmer.
+Once the model is done training, the smaller ones, like this image classifier, can be run on simple CPUs for inference, as all the heavy lifting of adjusting the weights has already been done by us. In this lesson Jeremy uses [Gradio](https://www.gradio.app/) and [Hugging Face Spaces](https://huggingface.co/spaces) for simple free deployments. The good part about the current day is that LLMs are great for total noobs and you can have them guide you to a successful deployment, and you can learn each and every command they use, which would make you a better programmer.
 
 - [Watch Lesson 2 on YouTube](https://www.youtube.com/watch?v=F4tvM4Vb3A0)
 - [Jeremy's Lesson 2 notebook and resources](https://course.fast.ai/Lessons/lesson2.html#resources)
@@ -32,7 +32,7 @@ I will post about newer free, no-credit-card-needed notebook providers with GPUs
 
 ## Mama Bear
 
-I did not get any new data of my own for this lesson; it is very close to the first lesson, or rather it can be seen as a continuation of the first lesson. You train and then you deploy and serve. I stuck with the simple bear classifier and faced some API compatibility issues, which are common. I bring them up to tell others who are completely green to programming that these are normal things that you should not worry about. Python has good error messages and you should read them and check whether a package or API has changed.
+I did not get any new data of my own for this lesson since it can be seen as a continuation of the first lesson. You train and then you deploy and serve. I stuck with the simple bear classifier and faced some API compatibility issues, which are common. I bring them up to tell others who are completely green to programming that these are normal things that you should not worry about. Python has good error messages and you should read them and check whether a package or API has changed.
 
 The first issue was that fastbook's old `search_images_ddg` function failed with `KeyError: 'results'`. There is already an [open pull request (#704) to update the Chapter 2 image search workflow](https://github.com/fastai/fastbook/pull/704). Rather than fiddle with the source code, I used the same approach as in Lesson 1, with the [ddgs package](https://github.com/deedy5/ddgs).
 
@@ -76,7 +76,7 @@ failed = verify_images(get_image_files(path))
 failed.map(Path.unlink)
 ```
 
-Once done, I got the images, I went with the standard squish resize instead of padding or random resized crops. I used a [DataBlock](https://docs.fast.ai/data.block.html), an 80/20 train/validation split and a pretrained [ResNet-18](https://arxiv.org/abs/1512.03385). 4 fine-tuning epochs (after the initial frozen epoch), and then once trained, I opened the cleaner.
+Once I had the images, I went with the standard squish resize instead of padding or random resized crops. I used a [DataBlock](https://docs.fast.ai/data.block.html), an 80/20 train/validation split and a pretrained [ResNet-18](https://arxiv.org/abs/1512.03385). 4 fine-tuning epochs (after the initial frozen epoch), and then once trained, I opened the cleaner.
 
 ```python
 bears = DataBlock(
@@ -97,7 +97,7 @@ learn.fine_tune(4)
 
 ## Data cleaning
 
-You enter the cleaner command, it brings up a manual GUI widget where you can select between labels from the train and validation sets, from the three classes, and you can change the label based on what image belongs where or even remove them. For the teddy bear ones, you find plenty of not-teddy bears and for grizzlies and black bears there were one or two ambiguous photos among the misclassifications, and some of the bear cubs looked like teddy bears.
+You enter the cleaner command and it brings up a GUI widget where you can select any of the three classes from the train and validation sets, change the labels or even remove the images. For the teddy bear ones, you find plenty of not-teddy bears and for grizzlies and black bears there were one or two ambiguous photos among the misclassifications, and some of the bear cubs looked like teddy bears.
 
 ```python
 interp = ClassificationInterpretation.from_learner(learn)
@@ -140,7 +140,7 @@ The entire notebook does not need to exist for us to make a web app out of it. W
 
 ## Hugging Face and emoji pickles
 
-Once done training, you download the pickle file. The pickle file is what will help you with the deployment since we will be using only CPUs here for now. The weights are set and all that needs to be done is serving. [`learn.export()`](https://docs.fast.ai/learner.html#learner.export) serializes the trained learner, including the model, class vocabulary and the transforms needed for inference, not the entire training notebook or dataset.
+Once done training, you download the pickle file for deployment since we will be using only CPUs here for now. The weights are set and all that needs to be done is serving. [`learn.export()`](https://docs.fast.ai/learner.html#learner.export) serializes the trained learner, including the model, class vocabulary and the transforms needed for inference, not the entire training notebook or dataset.
 
 ```python
 learn.export('export.pkl')
@@ -149,7 +149,7 @@ learn_inf = load_learner('export.pkl')
 learn_inf.predict('images/grizzly.jpg')
 ```
 
-I downloaded the notebook in a way where I only have the relevant sections and had to get some help getting the UI down as it has Python widgets. Once done, I saved it as [`app.py`](https://huggingface.co/spaces/parakram/bear/blob/main/app.py), set up a venv and installed whatever was needed for a Hugging Face, Gradio deployment using fastai. I will provide the shell commands for posterity.
+I downloaded the notebook in a way where I only have the relevant sections and had to get some help getting the UI down as it has Python widgets. Once done, I saved it as [`app.py`](https://huggingface.co/spaces/parakram/bear/blob/main/app.py), set up a venv and installed whatever was needed for a Hugging Face, Gradio deployment using fastai.
 
 Here is the actual app running on my Space:
 
@@ -197,11 +197,11 @@ I already have had a Hugging Face account for a while. I even have some dormant 
 
 ## Conclusion
 
-This lesson was brutally hard for me years ago, even in 2023 when I tried doing the course unsuccessfully. I had to get help from many people to do it, now you can have a good LLM, some sort of an agent or a CLI-dwelling silicon entity, [Codex](https://openai.com/codex/) in my case, help you debug and understand the errors, get a sense of basic things and not let this be a black box.
+This lesson was brutally hard for me years ago, even in 2023 when I tried doing the course unsuccessfully. I had to get help from many people to do it; now you can have a good LLM, some sort of an agent or a CLI-dwelling silicon entity, [Codex](https://openai.com/codex/) in my case, help you debug and understand the errors, get a sense of basic things and not let this be a black box.
 
 We learn by getting a better understanding of the things we do, we attach hooks, play around and things become clear. Programming for many is a chicken-and-egg situation where you need to be a programmer to read error logs and debug, and you need to be able to read error logs and debug to be a programmer.
 
-I really suggest people do another pass on this if they are unclear. My blog posts are sometimes haphazard, I am simply trying to post what I can without much of a filter. I would have benefited from a blog like this and if this can help others, then I would feel happy. I still do not understand literally every single line of code right down to the underlying C code, but I get the first layer well enough.
+I really suggest people do another pass on this if they are unclear. My blog posts are sometimes haphazard, I am simply trying to post what I can without much of a filter. I would have benefited from a blog like this and if it can help others, then I would feel happy. I still do not understand literally every single line of code right down to the underlying C code, but I get the first layer well enough.
 
 You need momentum to keep going, I never went past doing Lesson 5 by hand. Writing posts is a good way to ensure that others can see what I am doing. I would like to thank the team over at fast.ai, past and present. This is one of the more enjoyable things I have done programming-wise due to the top-down structure. On to [Lesson 3](https://course.fast.ai/Lessons/lesson3.html), where we train a model in Excel and get into the foundations of neural networks.
 
