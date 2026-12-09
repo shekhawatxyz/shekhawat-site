@@ -15,11 +15,6 @@ This is my account of working through the [second lesson of the 2022 fast.ai vid
 
 Once the model is done training, the smaller ones, like this image classifier, can be run on simple CPUs for inference, as all the heavy lifting of adjusting the weights has already been done by us. In this lesson Jeremy uses [Gradio](https://www.gradio.app/) and [Hugging Face Spaces](https://huggingface.co/spaces) for simple free deployments. The good part about the current day is that LLMs are great for total noobs and you can have them guide you to a successful deployment, and you can learn each and every command they use, which would make you a better programmer.
 
-- [Watch Lesson 2 on YouTube](https://www.youtube.com/watch?v=F4tvM4Vb3A0)
-- [Jeremy's Lesson 2 notebook and resources](https://course.fast.ai/Lessons/lesson2.html#resources)
-- [My bear classifier notebook](https://github.com/shekhawatxyz/fastai-2022/blob/master/experiments/lesson02-bear-classifier.ipynb) ([Open in Colab](https://colab.research.google.com/github/shekhawatxyz/fastai-2022/blob/master/experiments/lesson02-bear-classifier.ipynb))
-- [Try my deployed bear classifier](https://huggingface.co/spaces/parakram/bear) ([source files](https://huggingface.co/spaces/parakram/bear/tree/main))
-
 ## GPU for the poor
 
 I was using [Kaggle](https://www.kaggle.com/code) up until now since my machine, despite having 32 gigs of RAM, lacks a GPU suitable for training. [Colab](https://colab.research.google.com/) barely works, and today I was queued at number 1867 on Kaggle. I somehow lucked into getting one on Colab.
