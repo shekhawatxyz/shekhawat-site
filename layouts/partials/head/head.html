@@ -17,6 +17,10 @@
 
     <!-- META -->
     {{ partial "head/meta.html" . }}
+    {{ if and .IsPage (eq .Section "blog") }}
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+    {{ end }}
     {{ if not (or .Params.image .Site.Params.og_image) }}
     {{ $socialImage := .Params.social_image | default .Site.Params.brand_image }}
     {{ with $socialImage }}
