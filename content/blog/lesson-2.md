@@ -11,7 +11,15 @@ This is a loose account of the second lesson of the 2022 fast.ai video lecture s
 
 What happens is that once the model is done training, the smaller ones like this image classification one, can be run on simple CPUs as all the heavy lifting of weight manipulation has already been done by us. In this lesson Jeremy uses gradio and huggingface for simple free deployments. The good part about current day is that LLMs are great for total noobs and you can have them guide you to a successful deployment and you can learn each and every command they use which would make you a better programmer.
 
-There are open prs for fastbook for the search ddgs image function, I wrote the same function I used in the first lesson instead of trying to fiddle with the source code. Also these are again very minor issues, this was not my compiler breaking. Earlier I remember getting freaked out badly over small issues, I am happy that I am not affected by them as much and hope other beginners feel this way.
+## GPU for the poor
+
+I was using kaggle up until now since my machine despite having 32 gigs of ram lacks a GPU. Colab barely works and today, I was queed at number 1876 on kaggle. I somehow lucked into getting one at colab. 
+
+I signed up for saturn labs, lightning etc, Saturn apparently has 150 hours a week of free GPU compute and also promises persistance which colab does not. If you are in my situation, please debug and do your code rewrites with the gpu off and only ever use it for the last step. These experiments take longer than you expect the time you need the gpu for is at most a few minutes for the sorta things we are doing here.
+
+I will post about newer free no credit card needed, replenishing quota notebook providers with GPUs soon.
+
+## Mama Bear
 
 I did not get any new data for this lesson, it is very close to the first lesson, or rather it can be seen as a continuation of the first lesson. You train and then you deploy and serve. I stuck with the simple bear classifier and faced some depreciation issues which are common, I bring them up to tell others who are completely green to programming that these are normal things that you should not worry about. Python has good error messages and you should read and try to upgrade the deprecated package.
 
