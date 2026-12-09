@@ -25,7 +25,7 @@ I'm following [Jeremy Howard's 2022 lectures](https://course.fast.ai/Lessons/les
 
 ## Starting with birds and forests
 
-The [course](https://course.fast.ai/) is top-down. We start by getting two images from the internet, one of a bird and one of a forest, and then download them in large batches into folders. The images are later cleaned, and we load them into a `DataBlock`. Then we use `vision_learner` to fine-tune a pretrained ResNet-18 for three epochs.
+The [course](https://course.fast.ai/) is top-down. We start by searching for images of birds and forests, and then download them in large batches into folders. The images are later cleaned, and we load them into a `DataBlock`. Then we use `vision_learner` to fine-tune a pretrained ResNet-18 for three epochs.
 
 Jeremy's image search function is wonderfully compact:
 
