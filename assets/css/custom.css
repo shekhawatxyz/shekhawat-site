@@ -219,6 +219,29 @@ details.sidebar:not([open]) > summary {
     overflow-x: auto;
 }
 
+/* Keep list titles and dates in separate columns; remove Poison's dotted leaders. */
+.content .entries li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: start;
+    column-gap: 1.5rem;
+    margin-block: 0.45rem;
+}
+
+.content .entries li::after {
+    display: none;
+}
+
+.content .entries li .title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.content .entries li .published {
+    justify-self: end;
+    white-space: nowrap;
+}
+
 @media (max-width: 47.999em) {
     .container.content {
         min-width: 0;
@@ -226,15 +249,12 @@ details.sidebar:not([open]) > summary {
     }
 
     .content .entries li {
-        flex-wrap: wrap;
-        gap: 0 0.5rem;
-    }
-
-    .content .entries li::after {
-        display: none;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.1rem;
     }
 
     .content .entries .published {
+        justify-self: start;
         font-size: 0.85rem;
     }
 }
