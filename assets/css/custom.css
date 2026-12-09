@@ -111,6 +111,16 @@ details.sidebar:not([open]) > summary {
 }
 
 @media (min-width: 48em) {
+    /* Give the open sidebar less width so the page and feature image breathe. */
+    .sidebar[open] {
+        width: 15rem;
+        padding: 1.25rem 1rem;
+    }
+
+    .sidebar-nav {
+        margin-block: 1rem;
+    }
+
     body {
         height: auto;
         overflow: auto;
@@ -132,6 +142,16 @@ details.sidebar:not([open]) > summary {
 
     .sidebar .sidebar-sticky {
         max-width: 100%;
+    }
+
+    .container.content:has(.featured-writing) {
+        max-width: 48rem;
+    }
+}
+
+@media (min-width: 64em) {
+    .container.content:has(.featured-writing) {
+        max-width: 52rem;
     }
 }
 
