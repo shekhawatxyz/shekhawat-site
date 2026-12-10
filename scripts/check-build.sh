@@ -19,12 +19,32 @@ test -d themes/poison || {
 # Build exactly as Cloudflare does for the production branch.
 CF_PAGES_BRANCH=main HUGO_DESTINATION=public ./scripts/cloudflare-build.sh
 
-for path in index.html about/index.html projects/index.html blog/index.html blog/lesson-1/index.html series/ai-journey/index.html updates/index.html search/index.html search/index.json images/mishti-avatar.jpg; do
+for path in index.html about/index.html projects/index.html blog/index.html blog/lesson-1/index.html blog/lesson-2/index.html favicon.png favicon.ico robots.txt sitemap.xml llms.txt series/ai-journey/index.html updates/index.html search/index.html search/index.json images/mishti-avatar.jpg; do
   test -s "public/$path" || {
     echo "Missing generated output: public/$path" >&2
     exit 1
   }
 done
+
+# Both published lessons should link to each other in chronological order.
+python3 - <<'PY'
+from html.parser import HTMLParser
+from pathlib import Path
+
+class Nav(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = set()
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            a = dict(attrs)
+            self.links.add((a.get("rel"), a.get("href")))
+
+for lesson, rel, target in [(1, "next", 2), (2, "prev", 1)]:
+    parser = Nav()
+    parser.feed(Path(f"public/blog/lesson-{lesson}/index.html").read_text())
+    assert (rel, f"/blog/lesson-{target}/") in parser.links, f"Missing {rel} lesson navigation"
+PY
 
 # Confirm the sidebar references the generated avatar, not the old cat.
 grep -Fq '/images/mishti-avatar.jpg' public/index.html || {
@@ -142,7 +162,9 @@ draft = false
 series = "AI Journey"
 +++
 
-Temporary content used only to verify series navigation.
+Temporary content used to verify series navigation and automatic image processing.
+
+![A test of the existing large source image](/images/lesson-1/openfake-batch.png)
 EOF
 
 hugo --minify --destination public-series-smoke
@@ -165,6 +187,18 @@ grep -Fq '/series/ai-journey/' public/index.html || {
 
 grep -Fq 'Other posts in this series' public-series-smoke/blog/series-smoke-test/index.html || {
   echo "Poison's per-post series navigation was not rendered." >&2
+  exit 1
+}
+
+if hugo version | grep -q '+extended'; then
+  grep -Eq '/images/lesson-1/openfake-batch_hu_[^" ]+\.webp' public-series-smoke/blog/series-smoke-test/index.html || {
+    echo "Hugo Extended did not automatically generate a WebP for a new article." >&2
+    exit 1
+  }
+fi
+
+grep -Fq '/blog/series-smoke-test/'  public-series-smoke/llms.txt || {
+  echo "The generated llms.txt does not include a newly published article." >&2
   exit 1
 }
 

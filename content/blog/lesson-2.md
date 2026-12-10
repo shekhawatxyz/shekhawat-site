@@ -44,7 +44,7 @@ def search_images(keyword, max_images=200):
     )).itemgot('image')
 ```
 
-I then saw the `.heic` format which broke the thing since Pillow could not save to that extension in my environment (`ValueError: unknown file extension: .heic`). I then had to add the `ext='.jpg'` thing to [resize_images](https://docs.fast.ai/vision.utils.html#resize_images) and use three different search queries per class to get more images. [Pillow](https://pillow.readthedocs.io/) supports other image formats too, not just JPEG.
+I then saw the `.heic` format which broke the thing since Pillow could not save to that extension in my environment (`ValueError: unknown file extension: .heic`). I then had to add the `ext='.jpg'` thing to [resize_images](https://fastai.github.io/fastai-docs/vision.utils#resize_images) and use three different search queries per class to get more images. [Pillow](https://pillow.readthedocs.io/) supports other image formats too, not just JPEG.
 
 ```python
 path = Path('bears')
@@ -111,7 +111,7 @@ cleaner
 
 *The five highest-loss images I looked at before cleaning the data.*
 
-The [confusion matrix](https://docs.fast.ai/interpret.html) shows which classes the model confuses; [ImageClassifierCleaner](https://docs.fast.ai/vision.widgets.html) lets you inspect individual images. Jeremy ended up using the pets dataset for the deployment demonstration. You need to run some more commands and then train again for the changes to set in.
+The [confusion matrix](https://fastai.github.io/fastai-docs/interpret#ClassificationInterpretation) shows which classes the model confuses; [ImageClassifierCleaner](https://fastai.github.io/fastai-docs/vision.widgets#ImageClassifierCleaner) lets you inspect individual images. Jeremy ended up using the pets dataset for the deployment demonstration. You need to run some more commands and then train again for the changes to set in.
 
 ```python
 for idx in cleaner.delete():
@@ -135,7 +135,7 @@ The entire notebook does not need to exist for us to make a web app out of it. W
 
 ## Hugging Face and emoji pickles
 
-Once done training, you download the pickle file for deployment since we will be using only CPUs here for now. The weights are set and all that needs to be done is serving. [`learn.export()`](https://docs.fast.ai/learner.html#learner.export) serializes the trained learner, including the model, class vocabulary and the transforms needed for inference, not the entire training notebook or dataset.
+Once done training, you download the pickle file for deployment since we will be using only CPUs here for now. The weights are set and all that needs to be done is serving. [`learn.export()`](https://fastai.github.io/fastai-docs/learner#Learner.export) serializes the trained learner, including the model, class vocabulary and the transforms needed for inference, not the entire training notebook or dataset.
 
 ```python
 learn.export('export.pkl')

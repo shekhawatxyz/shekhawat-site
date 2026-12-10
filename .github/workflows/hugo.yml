@@ -6,6 +6,8 @@ on:
   pull_request:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
 
 permissions:
   contents: read
@@ -22,8 +24,11 @@ jobs:
       - name: Install the Cloudflare Pages Hugo version
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.147.7"
-          extended: false
+          hugo-version: "0.163.1"
+          extended: true
 
       - name: Build and smoke-test production and preview configurations
         run: ./scripts/check-build.sh
+
+      - name: Check external site links (confirmed 404/410 fail)
+        run: python3 scripts/check-links.py

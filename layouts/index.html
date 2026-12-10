@@ -18,19 +18,7 @@
             </div>
             {{ with .Params.social_image }}
                 {{ $sizes := "(min-width: 66em) 26rem, (min-width: 48em) calc(100vw - 22rem), calc(100vw - 4rem)" }}
-                {{ if $post.Params.feature_image }}
-                    <picture>
-                        {{ with $post.Params.feature_image }}
-                        <source type="image/webp"
-                            srcset="{{ .small | relURL }} {{ .small_width }}w, {{ .large | relURL }} {{ .width }}w"
-                            sizes="{{ $sizes }}">
-                        <img src="{{ $post.Params.social_image | relURL }}" alt="{{ $post.Params.social_image_alt | default "" }}" decoding="async"
-                            width="{{ .width }}" height="{{ .height }}">
-                        {{ end }}
-                    </picture>
-                {{ else }}
-                    {{ partial "images/responsive.html" (dict "page" $post "src" . "alt" ($post.Params.social_image_alt | default "") "sizes" $sizes) }}
-                {{ end }}
+                {{ partial "images/responsive.html" (dict "page" $post "src" . "alt" ($post.Params.social_image_alt | default "") "sizes" $sizes) }}
             {{ end }}
         </article>
     {{ end }}

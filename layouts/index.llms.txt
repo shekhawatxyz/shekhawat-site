@@ -1,0 +1,33 @@
+# {{ .Site.Title }}
+
+> Personal website about software projects, machine learning study, experiments, and writing.
+
+This site is a first-person record of work and learning. The AI Journey documents course reproductions, experiments and the author's own understanding, not official course documentation.
+
+## Main sections
+{{ range slice "/about" "/projects" "/blog" "/series/ai-journey" "/updates" }}
+{{- with $.Site.GetPage . }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . | plainify }}{{ end }}
+{{- end }}
+{{- end }}
+
+## Writing
+{{ range where .Site.RegularPages "Section" "blog" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . | plainify }}{{ end }}
+{{ with .File }}  - [Source (Markdown)](https://raw.githubusercontent.com/shekhawatxyz/shekhawat-site/main/content/{{ .Path }}){{ end }}
+{{ $parts := split .RawContent "## Notebooks and resources" }}
+{{ if gt (len $parts) 1 }}
+{{- $resources := index (split (index $parts 1) "\n## ") 0 -}}
+{{- range findRE "(?m)^- .+$" $resources }}
+  {{ . }}
+{{- end }}
+{{- end }}
+{{ end }}
+## Projects
+{{ range where .Site.RegularPages "Section" "projects" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . | plainify }}{{ end }}
+{{- end }}
+
+## Source repositories
+- [Website source](https://github.com/shekhawatxyz/shekhawat-site)
+- [fast.ai 2022 working repository](https://github.com/shekhawatxyz/fastai-2022)
