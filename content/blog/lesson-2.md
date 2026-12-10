@@ -71,7 +71,7 @@ failed = verify_images(get_image_files(path))
 failed.map(Path.unlink)
 ```
 
-Once I had the images, I went with the standard squish resize instead of padding or random resized crops. I used a [DataBlock](https://docs.fast.ai/data.block.html), an 80/20 train/validation split and a pretrained [ResNet-18](https://arxiv.org/abs/1512.03385). 4 fine-tuning epochs (after the initial frozen epoch), and then once trained, I opened the cleaner.
+Once I had the images, I went with the standard squish resize instead of padding or random resized crops. I used a [DataBlock](https://fastai.github.io/fastai-docs/data.block), an 80/20 train/validation split and a pretrained [ResNet-18](https://arxiv.org/abs/1512.03385). 4 fine-tuning epochs (after the initial frozen epoch), and then once trained, I opened the cleaner.
 
 ```python
 bears = DataBlock(
