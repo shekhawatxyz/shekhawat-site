@@ -10,10 +10,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- favicon -->
-    {{ with resources.Get .Site.Params.brand_image_source }}
-    {{ $favicon := .Resize "48x48 png" }}
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ $favicon.RelPermalink }}">
-    {{ end }}
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ "favicon.png" | relURL }}">
+    <link rel="alternate icon" href="{{ "favicon.ico" | relURL }}">
 
     <!-- META -->
     {{ partial "head/meta.html" . }}
@@ -24,8 +22,20 @@
     {{ if not (or .Params.image .Site.Params.og_image) }}
     {{ $socialImage := .Params.social_image | default .Site.Params.brand_image }}
     {{ with $socialImage }}
-    <meta property="og:image" content="{{ . | absURL }}">
-    <meta name="twitter:image" content="{{ . | absURL }}">
+    {{ $ogImage := . | absURL }}
+    {{ if strings.HasPrefix . "/images/" }}
+    {{ with resources.Get (strings.TrimPrefix "/" .) }}
+        {{ if and (in (slice "image/jpeg" "image/png") .MediaType.Type) (gt .Width 480) }}
+            {{ $size := math.Min .Width 1200 | int }}
+            {{ $preview := .Resize (printf "%dx jpg q85" $size) }}
+            {{ if lt (len $preview.Content) (len .Content) }}
+                {{ $ogImage = $preview.Permalink }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+    {{ end }}
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
     <meta name="twitter:card" content="{{ if $.Params.social_image }}summary_large_image{{ else }}summary{{ end }}">
     {{ end }}
     {{ end }}

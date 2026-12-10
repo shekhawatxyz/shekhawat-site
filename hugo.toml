@@ -56,3 +56,12 @@ target = "assets"
 [[module.mounts]]
 source = "static/images"
 target = "assets/images"
+
+[outputFormats.LLMS]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+notAlternative = true
+
+[outputs]
+home = ["HTML", "RSS", "LLMS"]

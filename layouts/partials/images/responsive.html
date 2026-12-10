@@ -6,13 +6,29 @@
 {{- $variants := slice -}}
 {{- with $image -}}
     {{- $src = .RelPermalink -}}
-    {{- if in (slice "image/jpeg" "image/png") .MediaType.Type -}}
+    {{- if in (slice "image/jpeg" "image/png" "image/webp") .MediaType.Type -}}
         {{- $original := . -}}
-        {{- $variants = $variants | append (printf "%s %dw" $src .Width) -}}
-        {{- range slice 360 720 1080 -}}
-            {{- if lt . $original.Width -}}
-                {{- $variant := $original.Resize (printf "%dx" .) -}}
-                {{- $variants = $variants | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+        {{- $format := "" -}}
+        {{- if and hugo.IsExtended (gt .Width 480) (ne .MediaType.Type "image/webp") -}}
+            {{- $format = " webp q87" -}}
+        {{- end -}}
+        {{- $canResize := or hugo.IsExtended (ne .MediaType.Type "image/webp") -}}
+        {{- $width := math.Min .Width 1600 | int -}}
+        {{- if and $canResize (or $format (lt $width .Width)) -}}
+            {{- $full := .Resize (printf "%dx%s" $width $format) -}}
+            {{- if or (lt $width .Width) (lt (len $full.Content) (len .Content)) -}}
+                {{- $src = $full.RelPermalink -}}
+            {{- end -}}
+        {{- else -}}
+            {{- $width = .Width -}}
+        {{- end -}}
+        {{- $variants = $variants | append (printf "%s %dw" $src $width) -}}
+        {{- if $canResize -}}
+            {{- range slice 360 720 1080 -}}
+                {{- if lt . $width -}}
+                    {{- $variant := $original.Resize (printf "%dx%s" . $format) -}}
+                    {{- $variants = $variants | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+                {{- end -}}
             {{- end -}}
         {{- end -}}
     {{- end -}}
