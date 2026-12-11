@@ -155,3 +155,264 @@ Device-agnostic PyTorch: torch.device("cuda" if torch.cuda.is_available() else "
 ## Future post
 
 Add screenshots of JupyterLab settings, widget output, native notebook files, command palette, Git and the actual research workflow. Capture versions, verify configurations, compare browser responsiveness if worth it. Separate what worked from recommendations. Main point: local editing and remote compute are independent; spend time learning and shipping rather than optimizing tooling.
+
+
+## Reproduce from a completely fresh machine
+
+This section is intended as a standalone recipe for readers. Replace the example repository with your own; the commands below assume Linux/macOS and a POSIX-compatible shell (bash/zsh). On Windows use WSL or adapt activation paths. Do not run pip with sudo. No dedicated GPU is necessary for local Jupyter. Python 3.11 is a conservative starting point for the 2022 course; check project-specific constraints.
+
+### System prerequisites
+
+Install Git, Python, a browser, and uv. On Arch/Manjaro, update the system normally before installing packages (avoid partial upgrades):
+```sh
+sudo pacman -Syu
+sudo pacman -S --needed git python python-pip graphviz
+```
+Install uv following https://docs.astral.sh/uv/getting-started/installation/ (Arch packages may also provide uv). Official installer:
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+Inspect downloaded scripts first if desired; restart the shell if uv is not on PATH. Ubuntu/Debian equivalent system dependencies: git, python3, graphviz, curl. macOS: use Homebrew or the official installers.
+```sh
+uv --version
+git --version
+dot -V
+```
+
+### Clone or initialize a repository and environment
+
+Existing course material:
+```sh
+mkdir -p ~/src
+cd ~/src
+git clone https://github.com/fastai/course22.git fastai-course
+cd fastai-course
+```
+For my own repository instead:
+```sh
+git clone https://github.com/shekhawatxyz/fastai-2022.git ~/src/fastai-2022
+cd ~/src/fastai-2022
+```
+Choose one, not both. If already cloned simply cd into it. For a blank research project use mkdir and git init instead. If a project already has a managed environment or lockfile, follow its setup rather than replacing it.
+```sh
+uv python install 3.11
+uv venv --python 3.11 --seed
+source .venv/bin/activate
+python3 -c 'import sys; print(sys.executable)'
+```
+For an existing .venv skip the creation step. --seed installs pip, useful for IPython %pip. Never commit .venv.
+
+Install the complete notebook toolchain:
+```sh
+uv pip install jupyterlab jupyterlab-vim jupyterlab-lsp \
+  python-lsp-server basedpyright ruff jupyterlab-code-formatter \
+  jupyterlab-git ipykernel ipywidgets ipympl anywidget plotly \
+  matplotlib seaborn numpy pandas scipy graphviz tqdm \
+  nbdev fastship jupytext nbdime modal pip isort black
+```
+For ML dependencies, install CPU PyTorch using the official selector https://pytorch.org/get-started/locally/ (Linux example):
+```sh
+uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+uv pip install fastai datasets transformers
+```
+Check torch/torchvision compatibility against fastai requirements; don't blindly upgrade an existing working environment. On macOS use the recommended native wheel instead. For local NVIDIA GPUs choose the matching CUDA wheel from the selector; remote runtime packages are separate.
+```sh
+uv pip check
+python -c 'import torch, fastai; print(torch.__version__, fastai.__version__); print(torch.cuda.is_available())'
+python -m ipykernel install --user --name fastai --display-name "Python (fastai)"
+jupyter kernelspec list
+jupyter labextension list
+jupyter server extension list
+```
+Give each project a unique kernel name if running multiple projects. To reproduce exact packages once stable:
+```sh
+uv pip freeze > requirements-local.txt
+# On a compatible machine, in a new venv:
+uv pip install -r requirements-local.txt
+```
+A platform-specific snapshot is not a universal GPU/CPU lockfile; record Python version, platform, torch wheel source and separate direct dependencies. A new uv-managed project can use uv init / uv add / uv lock / uv sync instead. No need to retrofit the course repository.
+ 
+### Launch from any machine
+
+```sh
+cd ~/src/fastai-2022
+source .venv/bin/activate
+jupyter lab
+```
+Or use the explicit binary, which avoids shell aliases and activates the appropriate executable:
+```sh
+cd ~/src/fastai-2022
+.venv/bin/jupyter lab
+```
+For LSP discovery and shell commands, activating the venv before launching is preferable. Copy the local tokenized URL from the terminal if the browser doesn't open. Never publish the token. Bind to localhost; no need for public IP, disabling authentication, or remote access. Select the registered kernel in Kernel > Change Kernel. Check sys.executable in the notebook, and run %pip --version to check the kernel pip. Stop with Ctrl+C in the server terminal, confirm if asked. List running servers with jupyter server list.
+
+### CLI configuration script (copy/paste)
+
+Stop JupyterLab before editing. This is a more defensive version of the earlier suggested settings script: discover installed schemas from the app directory, only modify known settings, merge old JSON5, and back up. Exact schemas differ by installed version; read console output instead of assuming success. The script uses the existing json5 dependency of JupyterLab. Run from activated project venv.
+
+```sh
+python - <<'PY'
+import os, json, shutil
+from datetime import datetime
+from pathlib import Path
+import json5
+from jupyterlab.commands import get_app_dir, get_user_settings_dir
+
+root = Path(os.environ.get("JUPYTERLAB_SETTINGS_DIR", get_user_settings_dir()))
+schemas = Path(get_app_dir()) / "schemas"
+if root.exists():
+    backup = root.with_name(root.name + "-backup-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
+    shutil.copytree(root, backup)
+    print("Backup:", backup)
+
+def merge(a, b):
+    for k, v in b.items():
+        if isinstance(v, dict) and isinstance(a.get(k), dict):
+            merge(a[k], v)
+        else:
+            a[k] = v
+    return a
+
+def configure(plugin, changes):
+    schema = schemas / (plugin + ".json")
+    if not schema.is_file():
+        print("Schema unavailable:", plugin)
+        return
+    props = json.loads(schema.read_text()).get("properties", {})
+    changes = {k:v for k,v in changes.items() if k in props}
+    if not changes:
+        print("No matching settings:", plugin)
+        return
+    p = root / (plugin + ".jupyterlab-settings")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    old = json5.loads(p.read_text()) if p.exists() else {}
+    p.write_text(json.dumps(merge(old, changes), indent=2) + "\n")
+    print("Configured:", plugin, list(changes))
+
+configure("@jupyterlab/notebook-extension/tracker", {
+    "codeCellConfig": {"lineNumbers": True, "tabSize": 4},
+    "autoRenderMarkdownCells": True,
+})
+configure("@jupyterlab/docmanager-extension/plugin", {"autosaveInterval": 30})
+configure("@jupyterlab/apputils-extension/themes", {"theme": "JupyterLab Dark"})
+for p in schemas.rglob("*.json"):
+    plugin = str(p.relative_to(schemas).with_suffix(""))
+    try:
+        props = json.loads(p.read_text()).get("properties", {})
+    except (OSError, ValueError):
+        continue
+    if "continuousHinting" in props and ("complet" in plugin or "lsp" in plugin):
+        configure(plugin, {"continuousHinting": True})
+    if "language_servers" in props:
+        configure(plugin, {"language_servers": {
+            "basedpyright": {"priority": 100, "serverSettings": {
+                "basedpyright.analysis.typeCheckingMode": "basic",
+                "basedpyright.analysis.autoImportCompletions": True,
+            }},
+            "pylsp": {"priority": 50},
+        }})
+    if "formatter" in plugin and "preferences" in props:
+        configure(plugin, {"formatOnSave": False,
+            "preferences": {"default_formatter": {"python": "ruffformat"}}})
+PY
+```
+This is an example to validate on the local installation, not a tested universal installer. If Ruff formatter is not recognized, use installed isort/black or select the actual formatter in JSON Settings Editor. Existing formatting shortcuts can invoke an old formatter explicitly. Keep automatic formatting off unless desired. Check the LSP inspector/Language Servers panel after restart, and test completion by typing import numpy as np and np. in a cell. If extension installation fails in the browser marketplace, install in terminal with uv pip, restart server and refresh browser. No npm build should normally be necessary for prebuilt extensions.
+
+### Git setup for a reader
+
+Install GitHub CLI from https://cli.github.com/ if desired, run gh auth login. For an existing fork verify git remote -v and git branch --show-current before pushing. For a new repository:
+```sh
+git init -b main
+git config user.name "Your Name"
+git config user.email "your-email@example.com"
+# Add or merge these patterns into .gitignore; do not overwrite existing rules.
+cat >> .gitignore <<'EOF'
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.env
+*.pth
+*.pt
+EOF
+git add .gitignore
+git commit -m "Initialize notebook repository"
+gh repo create my-ml-notebooks --private --source=. --remote=origin --push
+```
+Use git add explicitly for notebook files; don't add secrets or giant data. Optional enhanced notebook diffs: nbdime config-git --enable (from repository; inspect resulting Git config). Do not combine multiple competing notebook merge drivers. For an nbdev package prefer its own hooks. GitHub renders .ipynb statically; interactive JS widgets may need live Jupyter or Colab.
+
+### More complete smoke tests (individual cells)
+
+```python
+import sys, torch, fastai, ipywidgets
+print(sys.executable, torch.__version__, fastai.__version__)
+print("CUDA:", torch.cuda.is_available())
+display(ipywidgets.FloatSlider())
+```
+```python
+%matplotlib widget
+import matplotlib.pyplot as plt
+import numpy as np
+plt.close("all")
+x = np.linspace(0, 10, 500)
+fig, ax = plt.subplots()
+ax.plot(x, np.sin(x))
+plt.show()
+```
+```python
+import plotly.graph_objects as go
+X, Y = np.meshgrid(np.linspace(-5,5,100), np.linspace(-5,5,100))
+go.Figure(go.Surface(x=X,y=Y,z=X**2+Y**2)).show()
+```
+```python
+from graphviz import Digraph
+g = Digraph()
+g.edges([("Input","Encoder"),("Encoder","Latent"),("Latent","Predictor")])
+display(g)
+```
+```python
+from tqdm.notebook import tqdm
+import time
+for _ in tqdm(range(100)):
+    time.sleep(.02)
+```
+For Mermaid make a Markdown cell with a fenced mermaid flowchart (support depends on JupyterLab version). LaTeX math in Markdown: $y=ax^2+bx+c$. To test actual interactive widget callbacks use interact, not merely a visual slider. Matplotlib inline redraw creates images on Python side; continuous sliders can overwhelm rendering; for optional mitigation set continuous_update=False on FloatSlider. That changes the UX to update on release and does not solve underlying performance. No confirmed root cause on my machine.
+
+### Remote tools from scratch
+
+```sh
+uv tool install google-colab-cli
+colab --help
+uv tool install kaggle
+kaggle --help
+```
+Follow each provider's login instructions; never commit credentials. Colab and Kaggle have quota constraints and remote environments are ephemeral. Modal install in venv, modal setup. Budget controls and current prices: https://modal.com/pricing. Example minimal notebook Modal job:
+```python
+import sys, modal
+app = modal.App("gpu-smoke-test")
+image = modal.Image.debian_slim(
+    python_version=f"{sys.version_info.major}.{sys.version_info.minor}"
+).pip_install("torch")
+
+@app.function(gpu="T4", image=image)
+def test_gpu():
+    import torch
+    return torch.cuda.get_device_name(0)
+
+with app.run():
+    print(test_gpu.remote())
+```
+Requires account and available credits; not necessary for local debugging. For repeatable research use explicit Modal images, volumes/checkpoints and small tested functions. More: https://modal.com/docs/guide. Kaggle batch example after authentication and metadata creation: kaggle kernels init -p . in a dedicated submission directory, edit kernel-metadata.json, then kaggle kernels push -p .; kaggle kernels status USER/SLUG; kaggle kernels output USER/SLUG -p outputs/. Keep metadata and notebooks separate if needed; don't upload the entire project indiscriminately.
+
+### Further references
+
+- uv: https://docs.astral.sh/uv/
+- Python venv: https://docs.python.org/3/library/venv.html
+- PEP 668: https://peps.python.org/pep-0668/
+- JupyterLab user guide: https://jupyterlab.readthedocs.io/en/stable/
+- Jupyter kernels: https://ipython.readthedocs.io/en/stable/install/kernel_install.html
+- GitHub CLI: https://cli.github.com/manual/
+- Git: https://git-scm.com/docs
+- Colab FAQ: https://research.google.com/colaboratory/faq.html
+- Fast.ai course: https://course.fast.ai/
+- PyTorch CUDA/device semantics: https://docs.pytorch.org/docs/stable/notes/cuda.html
+
