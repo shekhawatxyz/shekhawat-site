@@ -1,6 +1,6 @@
 +++
 date = '2026-12-09'
-lastmod = '2026-12-09'
+lastmod = '2026-12-15'
 title = "fast.ai Lesson 2: Bearing the burden of free GPUs"
 description = "Training, cleaning and deploying a bear classifier with fastai, Gradio and Hugging Face Spaces, on free compute."
 social_image = "/images/lesson-2/kaggle-queue.webp"
@@ -37,6 +37,7 @@ The issue I faced today was slightly more interesting. I was using the DDGS API 
 
 ```python
 from ddgs import DDGS
+from fastcore.all import L
 
 def search_images(keyword, max_images=200):
     return L(DDGS().images(
@@ -135,7 +136,7 @@ The entire notebook does not need to exist for us to make a web app out of it. W
 
 ## Hugging Face and emoji pickles
 
-Once done training, you download the pickle file for deployment since we will be using only CPUs here for now. The weights are set and all that needs to be done is serving. [`learn.export()`](https://fastai.github.io/fastai-docs/learner#Learner.export) serializes the trained learner, including the model, class vocabulary and the transforms needed for inference, not the entire training notebook or dataset.
+Once done training, you download the pickle file for deployment since we will be using only CPUs here for now. The weights are set and all that needs to be done is serving. [`learn.export()`](https://fastai.github.io/fastai-docs/learner#Learner.export) serializes the trained learner, including the model, class vocabulary and the transforms needed for inference, not the entire training notebook or dataset. Only load pickle files you trust, since unpickling can execute arbitrary code.
 
 ```python
 learn.export('export.pkl')
@@ -200,7 +201,7 @@ I really suggest people do another pass on this if they are unclear. I would hav
 
 You need momentum to keep going, I never went past doing Lesson 5 by hand. Writing posts is a good way to ensure that others can see what I am doing. I would like to thank the team over at fast.ai, past and present. This is one of the more enjoyable things I have done programming-wise due to the top-down structure. On to [Lesson 3](https://course.fast.ai/Lessons/lesson3.html), where we train a model in Excel and get into the foundations of neural networks.
 
-Excel, Simon Peyton Jones called it a functional language. GUIs scare me nowadays a lot more than plain TUIs.
+Excel, [Simon Peyton Jones](https://www.microsoft.com/en-us/research/podcast/advancing-excel-as-a-programming-language-with-andy-gordon-and-simon-peyton-jones/) called it a functional language. GUIs scare me nowadays a lot more than plain TUIs.
 
 ## Notebooks and resources
 
