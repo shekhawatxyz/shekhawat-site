@@ -143,7 +143,7 @@ Fast.ai is different from nearly every other course because it treats that as an
 
 ## NLP
 
-And now we enter [lesson 4](https://course.fast.ai/Lessons/lesson4.html) which touches upon NLP. I remember watching this lesson 3 years ago. There was a small description of how ULMFiT and BERT differ in their pretraining, with the former predicting the next word and the latter using a Transformer with masked language modelling. I have met many people who find that explanation very useful for getting a brief intuitive sense of how language models work at a macro level.
+And now we enter [lesson 4](https://course.fast.ai/Lessons/lesson4.html) which touches upon NLP. I remember watching this lesson 3 years ago. There was a small description of how ULMFiT was trained to predict the next word on Wikipedia, then fine-tuned to do the same on IMDb movie reviews and finally fine-tuned for sentiment classification. Jeremy contrasted this with a newer Transformer-based approach where words in chunks of text are masked at random and the model is trained to predict the missing words. I have met many people who find that explanation very useful for getting a brief intuitive sense of how language models work at a macro level.
 
 I hope this takes less time. For now I am somewhat happy with the progress though I would prefer doing one lesson every two days.
 
