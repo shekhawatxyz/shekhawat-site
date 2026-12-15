@@ -71,7 +71,7 @@ You can rabbithole into the lower-level things like how it executes what, and al
 
 Once you have the loss function, you can calculate the gradients. Each parameter has some effect on the loss, described locally by its partial derivative. Thankfully PyTorch calculates these for you through [autograd](https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html). Once you have your gradients, you update the parameters in the opposite direction to their respective gradients, scaled by a small number called the learning rate.
 
-Say you have a, b and c as 1.5, 1.5 and 1.5 and their respective gradients are -11.45, -2.8 and -4.9. A negative gradient here means that increasing the corresponding parameter a little would decrease the loss. A larger magnitude means a steeper slope. Jeremy uses a learning rate of 0.01 so that we do not jump too far.
+With the data and seed above, a, b and c start at 1.5, 1.5 and 1.5 and their respective gradients are approximately -5.14, 2.85 and -1.10. A negative gradient here means that increasing the corresponding parameter a little would decrease the loss. A positive gradient, like the one for b here, means the opposite. A larger magnitude means a steeper slope. Jeremy uses a learning rate of 0.01 so that we do not jump too far.
 
 You need to do this by hand a few times. This post cannot really get into the weeds of it. Here is the actual parameter update that I kept getting stuck on.
 
@@ -88,6 +88,8 @@ loss.backward()
 with torch.no_grad():
     abc -= abc.grad * 0.01
 ```
+
+If we repeat the update in a loop, we need to clear `abc.grad` after each step, since PyTorch accumulates gradients across calls to `backward()`.
 
 ## ReLUs
 
@@ -129,7 +131,7 @@ I use Manjaro and do not have Excel. I also cannot use Excel and the sight of it
 
 *Jeremy's Excel demonstration in [Lesson 3, around 1:14:05](https://www.youtube.com/watch?v=hBBOjCiFcuo&t=4445s).*
 
-One thing I was stuck on was that Jeremy was starting out with a total loss of 55.78 and I was getting something around 700. In that particular frame, the formula is `SUM(AD662:AD715)`, which only includes 54 rows, not the whole dataset. My working sheet still uses that short range, so that is not a full-dataset result.
+One thing I was stuck on was that Jeremy was starting out with a total loss of 55.78 and I was getting something around 700. In that particular frame, the formula is `SUM(AD662:AD715)`, which only includes 54 of the 712 rows left after he removed the records with missing ages or embarkation values. He then switches to the mean (about 1.03). The linear tab in my working sheet still averages that short range, so that is not a full-dataset result.
 
 ## Second passes
 
@@ -155,7 +157,7 @@ My first time I simply could get away with brute pattern matching and could just
 
 I rederived the full lesson from scratch a fourth time and this time I got stuck on the intricacies of when and where to use `requires_grad_`. I had been trying to pattern match my way through the proportional changes to the parameters.
 
-In Python I was used to seeing updates like `a -= a * something`. So when I did `abc -= abc*0.1`, it gave me wildly off answers. I checked and saw that I was using 10 percent, not the 1 percent that Jeremy uses. I changed it to 0.01 and it still got worse. Instead of lowering, the loss kept climbing. I looked at the original notebook, saw a real example and then it finally clicked that the update is proportional to the gradient, not the parameter itself: `abc -= abc.grad * 0.01`. The learning rate is not a percentage of the parameter. Furthermore, I could only catch this bug because I had the video open in the background. Any time I had numbers that deviated, it was me who was fucking up since the fixed seed ensures a high level of reproducibility.
+In Python I was used to seeing updates like `a -= a * something`. So when I did `abc -= abc*0.1`, it gave me wildly off answers. I checked and saw that I was multiplying by 0.1, not the 0.01 that Jeremy uses. I changed it to 0.01 and it still got worse. Instead of lowering, the loss kept climbing. I looked at the original notebook, saw a real example and then it finally clicked that the update is proportional to the gradient, not the parameter itself: `abc -= abc.grad * 0.01`. The learning rate is not a percentage of the parameter. Furthermore, I could only catch this bug because I had the video open in the background. When my numbers deviated while using the same seed and data-generation code, it was usually me who was fucking up.
 
 I get some vague ideas of how various things can work. The best ideas need a solid layer of mechanical fluency and mastery where you do not just rely on pattern matching. This is also why I rabbithole harder than many because my natural tendency is of not exerting any effort.
 
