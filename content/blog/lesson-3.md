@@ -29,21 +29,23 @@ def mk_quad(a, b, c):
 
 f = mk_quad(3, 2, 1)
 
-np.random.seed(42)
-
 def noise(x, scale):
     return torch.as_tensor(normal(scale=scale, size=x.shape), dtype=x.dtype, device=x.device)
 
 def add_noise(x, mult, add):
     return x * (1 + noise(x, mult)) + noise(x, add)
 
+np.random.seed(42)
 x = torch.linspace(-2, 2, steps=20)[:, None]
+y_first = add_noise(f(x), 0.3, 1.5)
 y = add_noise(f(x), 0.3, 1.5)
 ```
 
-![The quadratic 3x² + 2x + 1 and its noisy observations.](/images/lesson-3/quadratic-noise.webp)
+![The quadratic 3x² + 2x + 1 and its noisy observations.](/images/lesson-3/quadratic-noise-lecture.svg)
 
-*The underlying quadratic and the noisy observations, recreated using my notebook's seed and noise function.*
+*The underlying quadratic and noisy observations from the second draw after seed 42, matching the 2022 lecture's loss.*
+
+The first draw gives an initial MSE of 5.83; the second gives 11.46, matching Jeremy's video. The [current course notebook](https://github.com/fastai/course22/blob/master/04-how-does-a-neural-net-really-work.ipynb) uses different noise and starting values and MAE instead of MSE, so I am following the video here.
 
 Now, once you have the noisy data, imagine you forgot what the real function looked like. How would you get the values of a, b and c, which we knew were 3, 2 and 1? Most real-world data isn't as neat as the function we plotted. We want to fit a smooth quadratic to the data, not reproduce every bit of noise. The best-fitting coefficients need not be exactly 3, 2 and 1.
 
@@ -71,7 +73,7 @@ You can rabbithole into the lower-level things like how it executes what, and al
 
 Once you have the loss function, you can calculate the gradients. Each parameter has some effect on the loss, described locally by its partial derivative. Thankfully PyTorch calculates these for you through [autograd](https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html). Once you have your gradients, you update the parameters in the opposite direction to their respective gradients, scaled by a small number called the learning rate.
 
-With the data and seed above, a, b and c start at 1.5, 1.5 and 1.5 and their respective gradients are approximately -5.14, 2.85 and -1.10. A negative gradient here means that increasing the corresponding parameter a little would decrease the loss. A positive gradient, like the one for b here, means the opposite. A larger magnitude means a steeper slope. Jeremy uses a learning rate of 0.01 so that we do not jump too far.
+With the data and seed above, a, b and c start at 1.5, 1.5 and 1.5 and their respective gradients are approximately -10.99, -2.12 and -4.00. A negative gradient here means that increasing the corresponding parameter a little would decrease the loss. A larger magnitude means a steeper slope. Jeremy uses a learning rate of 0.01 so that we do not jump too far.
 
 You need to do this by hand a few times. This post cannot really get into the weeds of it. Here is the actual parameter update that I kept getting stuck on.
 
@@ -89,7 +91,7 @@ with torch.no_grad():
     abc -= abc.grad * 0.01
 ```
 
-If we repeat the update in a loop, we need to clear `abc.grad` after each step, since PyTorch accumulates gradients across calls to `backward()`.
+This takes the loss from 11.46 to 10.11, as in [Jeremy's lecture](https://www.youtube.com/watch?v=hBBOjCiFcuo&t=2404s). If we repeat the update in a loop, we need to clear `abc.grad` between steps, since PyTorch accumulates gradients across calls to `backward()`. Jeremy's subsequent loop does not clear them; my notebook shows both his loop and ordinary gradient descent.
 
 ## ReLUs
 
