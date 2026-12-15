@@ -68,3 +68,13 @@ I hope this takes less time. For now I am somewhat happy with the progress thoug
 # Recreating things cold
 
 This is extremely important. I pattern match a lot which is a terrible thing. I did this lesson cold at least thrice just to ensure that I could explain what and why is happening. This course does not offer you money for simply doing it for the sake of it. I want to have a deeper and more rigorous go through simply because I want to.
+
+My first time I simply could get away with brute pattern matching and could justify not knowing what was happening but internally being sure that I would at least be able to make it cold. Nope, I actually did not even know what the model was even predicting. See I was so lost in the syntax, I forgot that the point of the quadratic function was to show how we have data that is likely to fit a real function better than others. We make that by adding some randomness to a real function with a,b,c being 3,2,1. Then we take 1.5,1.5 and 1.5 as the parameters and descend gradients till they have values roughly around 3,2,1. Similarly, I kept forgetting why we were using f(x) instead of x or y even though all three are completely different values.
+
+I rederived the full lesson from scratch a fourth time and this time I got stuck on the intricacies of when and where to use requires grad. I only understood the part about the proportional changes to the parameters because I would try to pattern match.
+
+In Python a simple loop is usually a -= a and something. So when I did abc -= abc*0.1, it gave me wildly off answers. I check and saw that I was using 10 percent, not the 1 that jeremy uses. I changed it to 0.01 and it still got worse. Instead of lowering, the loss kept climbing. I looked at the original notebook, saw a real example and then it finally clicked that this is proportional.
+
+I get some vague ideas of how various things can work, the best ideas include a solide layer of mechanical fluency and mastery where you do not just rely on pattern matching. This is also why I rabbithole harder than many because my natural tendency is of not exerting any effort.
+
+Anyhow, I am fortunate to be doing this with LLMs helping me out and for the fact that this even exists. Until next time.
