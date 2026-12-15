@@ -111,7 +111,11 @@ def double_relu(m1, b1, m2, b2, x):
 
 With weighted combinations of enough ReLUs and gradient descent to find their parameters, you get the core idea behind a neural network. Jeremy mentions how a student in his earlier course said that what fast.ai was teaching him was akin to this photo of an owl. You are told that you can draw an owl in two steps, the first being draw two circles and the second being draw the rest of the damn owl.
 
-I really liked that part and that photo is even on my Instagram.
+I really liked that part and that photo is even on [my Instagram](https://www.instagram.com/share/BAXeygdTFF).
+
+[![My Instagram post from December 2023 showing the two-step owl illustration from the lecture.](/images/lesson-3/owl-instagram.webp)](https://www.instagram.com/share/BAXeygdTFF)
+
+*My Instagram post from 8 December 2023: “Favorite slide ever”.*
 
 ## Matrix multiplication
 
