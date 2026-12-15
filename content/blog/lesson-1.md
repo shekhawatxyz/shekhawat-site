@@ -1,6 +1,6 @@
 +++
 date = '2026-12-03'
-lastmod = '2026-12-09'
+lastmod = '2026-12-15'
 title = "fast.ai Lesson 1: Is it a bird, is it a plane, is it an AI-generated image or not, maybe?"
 description = "From classifying birds and forests to detecting AI-generated images with ResNet-18."
 social_image = "/images/lesson-1/openfake-batch.png"
@@ -16,7 +16,7 @@ I am following [Jeremy Howard's 2022 lectures](https://course.fast.ai/Lessons/le
 
 ## Starting with birds and forests
 
-The [course](https://course.fast.ai/) is top-down. We start by getting images of birds and forests from the internet and then download and store them in large batches in folders. The images are later cleaned and we load them into a `DataBlock`. Then we call `vision_learner`, where we fine-tune a pretrained ResNet-18 for 3 epochs.
+The [course](https://course.fast.ai/) is top-down. We start by getting images of birds and forests from the internet and then download and store them in large batches in folders. The images are later cleaned and we load them into a `DataBlock`. Then we use `vision_learner` to create a learner with a pretrained ResNet-18 and call `fine_tune(3)` (one initial frozen epoch, followed by three fine-tuning epochs).
 
 The search function is quite small:
 
@@ -58,7 +58,7 @@ learn = vision_learner(dls, resnet18, metrics=error_rate)
 learn.fine_tune(3)
 ```
 
-I first did the course 4 years ago and never finished it. The higher-order functions in fastai still stick out to me. In order to do ML properly, you need high-level libraries to manage the lower-level optimisations, which is what fastai offers on top of [PyTorch](https://pytorch.org/) very well. The only small issues I faced were having to look at the documentation for each library and play around before I ran the code. I was somewhat hesitant as I do not know how much time to invest in this upfront, given, let's say, my gaps in fundamental Python.
+I first did the course 4 years ago and never finished it. The higher-order functions in fastai still stick out to me. For practical ML, high-level libraries help manage the lower-level optimisations, which is what fastai offers on top of [PyTorch](https://pytorch.org/) very well. The only small issues I faced were having to look at the documentation for each library and play around before I ran the code. I was somewhat hesitant as I do not know how much time to invest in this upfront, given, let's say, my gaps in fundamental Python.
 
 However, the library is delightful, a few lines of code and you got a classifier with 96.875% validation accuracy in my bird-versus-forest run. My next idea was to train it on my own data and that just ended badly. I wanted to have the classifier distinguish between Sharada and Devanagari scripts.
 
@@ -153,7 +153,7 @@ for split, limit in limits.items():
     print(split, counts)
 ```
 
-I ended up with 4,000 training images (2,000 per class) and 100 validation images (50 per class). All 4,100 images passed `verify_images`.
+I ended up with 4,000 training images (2,000 per class) and 100 validation images (50 per class). All 4,100 images passed `verify_images`. I took the first 2,000 training and 50 validation images per class from the corresponding streams, not a random sample of the whole dataset.
 
 After all that gluing, I could use the same fastai stuff again. I used `GrandparentSplitter` here since OpenFake already has train and validation splits and I have them in separate folders.
 
@@ -220,11 +220,11 @@ The [OpenFake paper](https://arxiv.org/html/2509.09495v2) reports an F1 score of
 | OpenFake SwinV2-Small — published benchmark | 99.2% F1 |
 | OpenFake SwinV2-Small — in-the-wild test | 96.2% accuracy; 85.7% F1 |
 
-My run uses a much smaller subset and a different evaluation split, and F1 and accuracy are different metrics. So I cannot really compare the two directly, but it gives me some idea of how much better the published classifier is.
+My run uses a much smaller subset and a different evaluation split, and F1 and accuracy are different metrics. So I cannot really compare the two directly, but it gives me some context for what the published classifier achieved.
 
 How would I redo it? Not sure, I learnt a lot and have not written as much code by hand as I wanted to in the past few years. Also, I write each line of code here by hand. You cannot be a good programmer if you make your codebase a total black box, and unless you are really good and experienced, you should write and understand such code by hand.
 
-Back to the experiment, it also made clear that there are hard limitations to some experiments. My model did overfit (training loss kept going down while validation loss went up), but I presume I could have eked out better performance had I had my own GPU.
+Back to the experiment, it also made clear that there are hard limitations to some experiments. My model did overfit (training loss kept going down while validation loss went up), but I presume that having my own GPU would have let me try more experiments with the data, augmentation and model.
 
 ## Resources and GPUs
 
