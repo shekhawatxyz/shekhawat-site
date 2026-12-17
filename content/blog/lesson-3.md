@@ -67,7 +67,7 @@ We need a loss function because we cannot manually tweak millions of knobs. Libr
 
 One thing that immediately bit me was the usage of PyTorch. While the first two lessons, due to mostly using fast.ai, had a somewhat hard ceiling on rabbitholing, this was the first lesson where I rabbitholed pretty hard. See, PyTorch is not something I have used as much since I mostly do not write neural nets. It has its own conventions and it also has its own ways of seeing the world.
 
-You can rabbithole into the lower-level things like how it executes what, and also the higher-level ones such as core AI concepts, since the lib exists to make the work of people who already know them easier. Not knowing either the scientific computing part or the GPU one did make me rabbithole into some things. I do not recommend you do it too hard.
+You can rabbithole into the lower-level things like how it executes what, and also the higher-level ones such as core AI concepts, since the lib exists to make the work of people who already know them easier. Not knowing much about the world of scientific computing part or the GPU programming did make me rabbithole into a few things. I do not recommend you do it too hard.
 
 ## Descent into madness
 
