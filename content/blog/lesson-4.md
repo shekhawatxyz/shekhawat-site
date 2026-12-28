@@ -228,9 +228,11 @@ submission = Dataset.from_dict({'id': eval_ds['id'], 'score': preds})
 submission.to_csv('submission.csv', index=False)
 ```
 
+The funny thing is I spent all this time telling you why you should be careful with random splits and then went ahead and used one myself. We have 733 unique anchors across 36,473 rows. How much of that 0.834876 would hold up if I kept entire anchors out of the training set? If I wanted to know how well this thing did on anchors it had never seen, that’s the split I’d try next.
+
 ## Notebooks and resources
 
-My notebook might be broken due to an nbdev issue. If it gives you trouble, try Jeremy's original.
+My notebook might have an nbdev issue. If it gives you trouble, try Jeremy’s original. For those of you following along with the older lessons, [fastship](https://ship.fast.ai/blog/introducing-fastship.html) has since succeeded nbdev. You don’t need either to run the code here.
 
 - [My notebook on GitHub](https://github.com/shekhawatxyz/fastai-2022/blob/master/getting-started-with-nlp-for-absolute-beginners.ipynb) · [Open in Colab](https://colab.research.google.com/github/shekhawatxyz/fastai-2022/blob/master/getting-started-with-nlp-for-absolute-beginners.ipynb)
 - [Jeremy's original notebook](https://www.kaggle.com/code/jhoward/getting-started-with-nlp-for-absolute-beginners)
