@@ -2,7 +2,7 @@
 date = '2026-12-18T16:15:22+05:30'
 draft = false
 description = "Fine-tuning DeBERTa for patent phrase matching, picking a validation set and figuring out what Pearson actually measures."
-title = 'Lesson 4 - Natural Language Processing for Normies'
+title = 'fast.ai Lesson 4: Natural Language Processing for Normies'
 social_image = "/images/lesson-4/ulmfit.jpg"
 social_image_alt = "ULMFiT from WikiText-103 to IMDb language modelling and sentiment classification"
 series = "AI Journey"
