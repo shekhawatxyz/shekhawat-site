@@ -3,6 +3,8 @@ date = '2026-12-18T16:15:22+05:30'
 draft = false
 description = "Fine-tuning DeBERTa for patent phrase matching, picking a validation set and figuring out what Pearson actually measures."
 title = 'Lesson 4 - Natural Language Processing for Normies'
+social_image = "/images/lesson-4/ulmfit.jpg"
+social_image_alt = "ULMFiT from WikiText-103 to IMDb language modelling and sentiment classification"
 series = "AI Journey"
 +++
 
@@ -10,13 +12,13 @@ Hari Om
 
 Lesson 4 is the NLP primer. We train our model to predict the semantic similarity of two words or phrases based on their context and the [Kaggle competition](https://www.kaggle.com/competitions/us-patent-phrase-to-phrase-matching/) judges us on our Pearson correlation coefficient.
 
-The data is in a CSV file where we have the semantic similarity score for each target given the context and anchor. So think of the target as mouse, the context as computing devices and the anchor as pointing device. Here this would have a high score since the mouse is a pointing device in the world of computing. Had the context been rodents, the score would have been closer to zero.
+The data is in a CSV file where we have the semantic similarity score for each target given the context (a patent classification code) and anchor. So think of the target as mouse, the context as computing devices and the anchor as pointing device. Here this would have a high score since the mouse is a pointing device in the world of computing. Had the context been rodents, the score would have been closer to zero.
 
 This dataset may or may not have the word mouse or the same context but you get the idea. The scores are 0, 0.25, 0.5, 0.75 and 1 in increasing order of similarity. You have the training set which has the scores and the test one which lacks them. Once you have a model that is correctly trained on what is seen, it can give accurate enough answers for the unseen. Those are then compared against the actual scores and we are judged on the Pearson correlation coefficient.
 
 ## Dataframes
 
-We convert the CSV to a pandas DataFrame and analyse info about it like unique values with the `describe(include='object')` method. There are very few contexts here, 106 and 733 unique anchors across 36,473 rows. Given the repetition and the length of each phrase, this is not a lot of language data. The notebook downloads the two CSVs from a [public mirror](https://github.com/skszymon20/patents_nlp/tree/main/data).
+We convert the CSV to a pandas DataFrame and analyse info about it like unique values with the `describe(include='object')` method. There are only 106 contexts and 733 unique anchors across 36,473 rows. Given the repetition and the length of each phrase, this is not a lot of language data. The code snippets below use the setup from [my notebook](#notebooks-and-resources), which downloads the two CSVs from a [public mirror](https://github.com/skszymon20/patents_nlp/tree/main/data).
 
 ```python
 import pandas as pd
@@ -37,7 +39,11 @@ This is so that the computer knows the stopping points of each field. The names 
 
 Like the previous lessons, instead of writing our own NLP lib from scratch, we will call upon a well-made general-purpose pretrained model, [DeBERTa-v3-small](https://huggingface.co/microsoft/deberta-v3-small) here. We will fine-tune it with our data and let it rip on the test set. We start with the small one so that we can experiment faster.
 
-Jeremy also talks about his own work with [ULMFiT](https://arxiv.org/abs/1801.06146) where the model using RNNs was trained to predict every next word of nearly every single Wikipedia article. When done, it was then fine-tuned further on the IMDb dataset for movie reviews, still predicting the next word. Neither requires manual labelling since the answer is already in the text. In the third and final stage, the head was swapped out and it was fine-tuned for sentiment analysis instead based on a review.
+Jeremy also talks about his own work with [ULMFiT](https://arxiv.org/abs/1801.06146) where the model using RNNs was trained to predict the next word on WikiText-103, a collection of Wikipedia articles. When done, it was then fine-tuned further on the IMDb dataset for movie reviews, still predicting the next word. Neither requires manual labelling since the answer is already in the text. In the third and final stage, the head was swapped out and it was fine-tuned for sentiment analysis instead based on a review.
+
+![ULMFiT from WikiText-103 to IMDb language modelling and sentiment classification.](/images/lesson-4/ulmfit.jpg)
+
+*[Jeremy explaining ULMFiT in Lesson 4](https://www.youtube.com/watch?v=toUgBQv1BT8&t=301s). Slide via [Jelani Woods’ notes](https://medium.com/@jelaniwoods/fastai-lesson-4-notes-nlp-16f347c01179).*
 
 This approach of predicting the next word is different from the masked language modelling Jeremy describes where you randomly nuke words and have the model predict them. Funny how much of the current discourse around Transformers is limited to predicting the next token even though we have variants.
 
@@ -80,7 +86,7 @@ One of the most important concepts in DL is that of train, validation and test s
 
 Two problems models have are underfitting and overfitting. Think of the graph from the [previous lesson](/blog/lesson-3/) where we have a quadratic equation that is represented by 20 points. Add a mild amount of noise and it looks slightly scattered. A good fit would get us close to the original quadratic.
 
-Here if you have a first-degree polynomial, that is a straight line and is clearly underfitting. It seems to not be fitting those numbers very well. Overfitting is the opposite. A degree 10 polynomial might barely miss a dot but if you add another few points to the existing ones, particularly towards the ends, you can see it is only good on what it has seen and poor for the future.
+Here if you have a first-degree polynomial, that is a straight line and is clearly underfitting. It seems to not be fitting those numbers very well. Overfitting is the opposite. The degree 10 polynomial fits the noise too. Look at what it does towards the ends.
 
 ![A straight line misses the curvature in the 20 noisy observations.](/images/lesson-4/84.png)
 
@@ -90,13 +96,13 @@ Here if you have a first-degree polynomial, that is a straight line and is clear
 
 Underfitting is easier to spot since you can see it on the training data itself. To spot overfitting, we hold back some of the labelled data for validation.
 
-In ML if you have a low training loss and high validation loss then that suggests overfitting, if you have high loss on both, that suggests underfitting and if you have low loss on both where both losses lessen, then you are probably fine.
+Low training loss and high validation loss suggest overfitting. High loss on both suggests underfitting. If both are low, you are probably fine.
 
 Now say you try two models a day for three months. You have tried 180 models and might have gotten lucky with one of them on the validation set. You have now managed to overfit the validation set itself. Hence the test split and also why Kaggle has a public and a private leaderboard. In the unfortunate case where despite the two green flags, you see a high loss on the test split, you are forced to start from scratch again.
 
 We usually select the validation split not so randomly. If you were predicting future sales, you would cut off the last few weeks and see how well you predict those.
 
-One example of this was the Kaggle fisheries competition. Some models had great apparent accuracy but they were identifying the fish based on the boats since certain boats tended to catch certain fish. The test data had boats unseen during training and that caused the models to break.
+One example of this was the Kaggle fisheries competition. Some models had great apparent accuracy but they were identifying the fish based on the boats since certain boats tended to catch certain fish. So you’d want to hold back entire boats for validation, just as Kaggle did for the test set.
 
 Similarly, in the distracted driver competition, some drivers were hidden from the training split so that the models could not get away with predicting distracted driving by identifying drivers as opposed to the actual instances of distracted driving.
 
@@ -224,10 +230,10 @@ submission.to_csv('submission.csv', index=False)
 
 ## Notebooks and resources
 
+My notebook might be broken due to an nbdev issue. If it gives you trouble, try Jeremy's original.
+
 - [My notebook on GitHub](https://github.com/shekhawatxyz/fastai-2022/blob/master/getting-started-with-nlp-for-absolute-beginners.ipynb) · [Open in Colab](https://colab.research.google.com/github/shekhawatxyz/fastai-2022/blob/master/getting-started-with-nlp-for-absolute-beginners.ipynb)
 - [Jeremy's original notebook](https://www.kaggle.com/code/jhoward/getting-started-with-nlp-for-absolute-beginners)
 - [Lesson 4 lecture](https://www.youtube.com/watch?v=toUgBQv1BT8) · [Course notes](https://course.fast.ai/Lessons/lesson4.html)
 - [U.S. Patent Phrase to Phrase Matching](https://www.kaggle.com/competitions/us-patent-phrase-to-phrase-matching/)
 - [Rachel Thomas on creating a good validation set](https://www.fast.ai/2017/11/13/validation-sets/)
-
-My notebook might be broken due to an nbdev issue. If it gives you trouble, Jeremy's original is linked above.
